@@ -6,14 +6,14 @@ namespace Routeables.Services;
 /// A single action button attached to a system notification (e.g. "Reply",
 /// "Dismiss", "Snooze").
 /// </summary>
-/// <param name="caption">The user-visible label for the action button.</param>
-/// <param name="tag">
+/// <param name="Caption">The user-visible label for the action button.</param>
+/// <param name="Tag">
 /// An opaque identifier for this action, echoed back in
 /// <see cref="RouteableSystemNotificationEventArgs.ActionTag"/> when the user taps it,
 /// so the app can tell which action was invoked.
 /// </param>
 [EditorBrowsable(EditorBrowsableState.Never)]
-public record RouteableSystemNotificationAction(string caption, string tag)
+public record RouteableSystemNotificationAction(string Caption, string Tag)
 {
     /// <summary>
     /// Gets the icon to show on the action button, if the platform supports
@@ -30,7 +30,7 @@ public record RouteableSystemNotificationAction(string caption, string tag)
 public class RouteableSystemNotificationEventArgs : EventArgs
 {
     /// <summary>
-    /// Gets the <see cref="RouteableSystemNotificationAction.caption"/>-matching tag
+    /// Gets the <see cref="RouteableSystemNotificationAction.Caption"/>-matching tag
     /// of the action the user tapped, or <see langword="null"/> if the
     /// notification body itself was tapped (no specific action) or if it
     /// was dismissed without tapping anything.

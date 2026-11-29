@@ -44,7 +44,7 @@ public class DefaultMembersTests
         public object? CurrentViewModel => History.Current?.ViewModel;
         public object? CurrentView => History.Current?.View;
         public Task<RouteableResult> GoBackAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
-        public Task<RouteableResult> ForwardAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
+        public Task<RouteableResult> GoForwardAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<RouteableResult> GoBackToRootAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<RouteableResult> PopAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<RouteableResult> MoveToAsync(int index, CancellationToken cancellationToken = default)

@@ -6,7 +6,7 @@ namespace Routeables.Core;
 /// Provides core extension methods for registering runtime environments, synchronizing list collections, 
 /// and determining runtime capabilities.
 /// </summary>
-public static class Extensions
+public static class EnvironmentExtensions
 {
     /// <summary>
     /// Registers runtime environment implementations (runtime, desktop info, and distribution details) 

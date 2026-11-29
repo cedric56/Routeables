@@ -46,7 +46,7 @@ public static class RouterContract
         Check.Same(first, router.CurrentViewModel);
         Check.True(router.CanGoForward);
 
-        Check.True((await router.ForwardAsync()).Success);
+        Check.True((await router.GoForwardAsync()).Success);
         await settle();
         Check.False(router.CanGoForward);
 

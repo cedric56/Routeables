@@ -3,7 +3,7 @@
 namespace Routeables.Abstraction;
 
 /// <summary>A named command, for a button of a dialog or a menu.</summary>
-public class RouteableCommand
+public sealed class RouteableCommand
 {
     /// <summary>The text of the command.</summary>
     public required string Name { get; set; }

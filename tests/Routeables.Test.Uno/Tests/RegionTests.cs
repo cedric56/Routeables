@@ -67,7 +67,7 @@ public class RegionTests
             await TestHost.UntilAsync(() => region.Content is PageBView);
             Assert.IsTrue((await TestHost.Router().GoBackAsync()).Success);
             await TestHost.UntilAsync(() => region.Content is PageAView);
-            Assert.IsTrue((await TestHost.Router().ForwardAsync()).Success);
+            Assert.IsTrue((await TestHost.Router().GoForwardAsync()).Success);
             await TestHost.UntilAsync(() => region.Content is PageBView);
         }
         finally { await TestHost.UnloadAsync(region); }

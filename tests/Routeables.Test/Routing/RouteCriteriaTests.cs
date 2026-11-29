@@ -232,7 +232,7 @@ public class RouteCriteriaTests
         await router.EraseHistoryAsync(ct);
         await RouteableState.RestoreSnapshotsAsync(router, RouteableState.DeserializeSnapshots(text), ct);
 
-        var values = router.History.Current!.Args.Values.ToDictionary(v => v.name!, v => v.value);
+        var values = router.History.Current!.Args.Values.ToDictionary(v => v.Name!, v => v.Value);
         Assert.Equal("a|b=c\nd", values["owner"]);
         Assert.Equal(3, values["count"]);
         Assert.Equal(1.25, values["ratio"]);
@@ -253,7 +253,7 @@ public class RouteCriteriaTests
         var snapshots = RouteableState.CaptureSnapshots(router);
         await RouteableState.RestoreSnapshotsAsync(router, snapshots, ct);
 
-        Assert.Equal(1, router.History.Current!.Args.Values.Count(v => v.name == "utm"));
+        Assert.Equal(1, router.History.Current!.Args.Values.Count(v => v.Name == "utm"));
     }
 
     [Fact]

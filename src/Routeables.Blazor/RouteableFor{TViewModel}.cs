@@ -43,9 +43,9 @@ public partial class RouteableFor<[DynamicallyAccessedMembers(DynamicallyAccesse
     /// <summary>
     /// Determines whether routing away from this view is currently permitted.
     /// </summary>
-    /// <param name="ct">A token to observe for cancellation.</param>
+    /// <param name="cancellationToken">A token to observe for cancellation.</param>
     /// <returns>A task that completes with a boolean value indicating whether routing can proceed.</returns>
-    public virtual Task<bool> CanLeaveAsync(CancellationToken ct = default)
+    public virtual Task<bool> CanLeaveAsync(CancellationToken cancellationToken = default)
     {
         return Task.FromResult(result: true);
     }
@@ -54,8 +54,8 @@ public partial class RouteableFor<[DynamicallyAccessedMembers(DynamicallyAccesse
     /// Initializes the view model or view asynchronously with routing arguments.
     /// </summary>
     /// <param name="args">The route change arguments.</param>
-    /// <param name="ct">A token to observe for cancellation.</param>
-    public virtual Task InitializeAsync(IRouteableArgs args, CancellationToken ct = default)
+    /// <param name="cancellationToken">A token to observe for cancellation.</param>
+    public virtual Task InitializeAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }
@@ -64,8 +64,8 @@ public partial class RouteableFor<[DynamicallyAccessedMembers(DynamicallyAccesse
     /// Called asynchronously when routing is leaving this view.
     /// </summary>
     /// <param name="args">The route change arguments.</param>
-    /// <param name="ct">A token to observe for cancellation.</param>
-    public virtual Task OnLeavingAsync(IRouteableArgs args, CancellationToken ct = default)
+    /// <param name="cancellationToken">A token to observe for cancellation.</param>
+    public virtual Task OnLeavingAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }
@@ -74,8 +74,8 @@ public partial class RouteableFor<[DynamicallyAccessedMembers(DynamicallyAccesse
     /// Called asynchronously when routing is entering this view.
     /// </summary>
     /// <param name="args">The route change arguments.</param>
-    /// <param name="ct">A token to observe for cancellation.</param>
-    public virtual Task OnEnteringAsync(IRouteableArgs args, CancellationToken ct = default)
+    /// <param name="cancellationToken">A token to observe for cancellation.</param>
+    public virtual Task OnEnteringAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }

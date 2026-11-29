@@ -43,8 +43,8 @@ public class SharedDialogServicesTests
         Assert.True(await service.ShowYesNoAsync("m", "t"));
         Assert.True(await service.ShowOkCancelAsync("m"));
         Assert.True(await service.ShowOkAbortAsync("m"));
-        Assert.Equal(0, await service.ShowYesNoCancelAsync("m"));
-        Assert.Equal(0, await service.ShowYesNoAbortAsync("m"));
+        Assert.Equal(RouteableDialogAnswer.Yes, await service.ShowYesNoCancelAsync("m"));
+        Assert.Equal(RouteableDialogAnswer.Yes, await service.ShowYesNoAbortAsync("m"));
         await service.ShowOkAsync("m");
         await service.ShowErrorAsync(new InvalidOperationException("boom"));
 

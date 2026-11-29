@@ -76,7 +76,7 @@ public class RouterInitializeTests
         log.Clear();
 
         await router.GoBackAsync(Ct);
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         await router.MoveToAsync(0, Ct);
         await router.MoveToAsync(3, Ct);
         await router.PopAsync(Ct);

@@ -98,7 +98,7 @@ public class RouterStackTests
         Assert.Contains("vmA:To", log.Entries);
 
         log.Clear();
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         Assert.Contains("vmA:From", log.Entries);
         Assert.Contains("vmB:To", log.Entries);
     }

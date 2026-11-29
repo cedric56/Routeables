@@ -15,9 +15,9 @@ public class MauiViewTests
 
         Assert.Same(viewModel, view.BindingContext);
         Assert.Same(viewModel, view.Context);
-        Assert.True(await view.CanLeaveAsync(ct: TestContext.Current.CancellationToken));
-        await view.InitializeAsync(RouteableArgs.Create(), ct: TestContext.Current.CancellationToken);
-        await view.OnEnteringAsync(RouteableArgs.Create(), ct: TestContext.Current.CancellationToken);
-        await view.OnLeavingAsync(RouteableArgs.Create(), ct: TestContext.Current.CancellationToken);
+        Assert.True(await view.CanLeaveAsync(cancellationToken: TestContext.Current.CancellationToken));
+        await view.InitializeAsync(RouteableArgs.Create(), cancellationToken: TestContext.Current.CancellationToken);
+        await view.OnEnteringAsync(RouteableArgs.Create(), cancellationToken: TestContext.Current.CancellationToken);
+        await view.OnLeavingAsync(RouteableArgs.Create(), cancellationToken: TestContext.Current.CancellationToken);
     }
 }

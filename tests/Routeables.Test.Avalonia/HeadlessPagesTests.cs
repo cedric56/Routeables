@@ -66,7 +66,7 @@ public sealed class HeadlessPagesTests(HeadlessApp app)
             await UntilAsync(() => navigation.StackDepth == 1 && !navigation.IsNavigating);
             Assert.Equal("A", Label(navigation.NavigationStack[0]));
 
-            await router.ForwardAsync();
+            await router.GoForwardAsync();
             await UntilAsync(() => navigation.StackDepth == 2 && !navigation.IsNavigating);
             Assert.Equal("B", Label(navigation.NavigationStack[1]));
         }

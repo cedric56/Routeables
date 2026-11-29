@@ -158,13 +158,13 @@ public class RouteableArgsExtensionsTests
         var args = RouteableArgs.Create().WithViewModel(Name, "vm", attribute: true).WithView(Count, 9);
 
         var vm = Assert.Single(args.ViewModelParameters);
-        Assert.Equal("name", vm.name);
-        Assert.Equal("vm", vm.value);
-        Assert.True(vm.attribute);
+        Assert.Equal("name", vm.Name);
+        Assert.Equal("vm", vm.Value);
+        Assert.True(vm.Attribute);
         var view = Assert.Single(args.ViewParameters);
-        Assert.Equal("count", view.name);
-        Assert.Equal(9, view.value);
-        Assert.False(view.attribute);
+        Assert.Equal("count", view.Name);
+        Assert.Equal(9, view.Value);
+        Assert.False(view.Attribute);
         Assert.Empty(args.Values);
     }
 

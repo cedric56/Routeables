@@ -6,7 +6,7 @@
 /// shape of WinUI's TaskDialog so platform adapters can map these
 /// properties directly onto their native dialog control.
 /// </summary>
-public class RouteableTaskDialog
+public sealed class RouteableTaskDialog
 {
     /// <summary>
     /// Gets or sets the title text shown in the dialog's title bar/window chrome.

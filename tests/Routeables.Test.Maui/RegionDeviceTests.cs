@@ -76,7 +76,7 @@ public class RegionDeviceTests
         Assert.True((await Device.Router().GoBackAsync()).Success);
         await Device.UntilAsync(() => host.View.Content is PageAView);
 
-        Assert.True((await Device.Router().ForwardAsync()).Success);
+        Assert.True((await Device.Router().GoForwardAsync()).Success);
         await Device.UntilAsync(() => host.View.Content is PageBView);
     }
 

@@ -217,7 +217,7 @@ public class RegionTransitionRenderTests
         await router.GoBackAsync(Ct);
         await HtmlWhenAsync(harness, h => h.Contains("rt-back"));
 
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         await HtmlWhenAsync(harness, h => h.Contains("rt-forward") && !h.Contains("rt-back"));
     }
 

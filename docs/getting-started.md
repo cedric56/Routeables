@@ -243,4 +243,4 @@ public class DogsViewModel(IRouter router)
 }
 ```
 
-`IRouter` also offers `GoBackAsync`, `ForwardAsync`, `PopAsync`, `GoBackToRootAsync`, `MoveToAsync` and `EraseHistoryAsync`. The next section shows how to avoid writing route strings by hand.
+`IRouter` also offers `GoBackAsync`, `GoForwardAsync`, `PopAsync`, `GoBackToRootAsync`, `MoveToAsync` and `EraseHistoryAsync`. The next section shows how to avoid writing route strings by hand.

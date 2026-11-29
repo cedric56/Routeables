@@ -9,8 +9,8 @@ public class SystemNotificationContractTests
     {
         var action = new RouteableSystemNotificationAction("Reply", "reply") { Icon = "reply-icon" };
 
-        Assert.Equal("Reply", action.caption);
-        Assert.Equal("reply", action.tag);
+        Assert.Equal("Reply", action.Caption);
+        Assert.Equal("reply", action.Tag);
         Assert.Equal("reply-icon", action.Icon);
     }
 

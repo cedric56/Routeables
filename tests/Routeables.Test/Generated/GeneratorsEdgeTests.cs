@@ -16,7 +16,7 @@ internal static class GeneratorReferences
         .Select(assembly => assembly.Location)
         .Concat([
             typeof(RouteableAttribute).Assembly.Location,
-            typeof(Routeables.Routing.Extensions).Assembly.Location,
+            typeof(Routeables.Routing.RoutingExtensions).Assembly.Location,
             typeof(IServiceCollection).Assembly.Location,
             typeof(ServiceCollectionContainerBuilderExtensions).Assembly.Location,
         ])

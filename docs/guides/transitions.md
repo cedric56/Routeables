@@ -32,7 +32,7 @@ A **transition** is how a region brings in the view of a route change. It is cho
 | `Pop`, `Scale`, `Rotate` | as described | the platform's pop | as described |
 | `Slide`, `SlideUp`, `SlideFade`, `Swipe`, `Lift` | as described | an entrance transition of the platform (offset in the right direction) | as described |
 
-*Forward* is a new page or `ForwardAsync`; *back* is `GoBackAsync`, `PopAsync` or `GoBackToRootAsync`; `MoveToAsync` goes the way of the index.
+*Forward* is a new page or `GoForwardAsync`; *back* is `GoBackAsync`, `PopAsync` or `GoBackToRootAsync`; `MoveToAsync` goes the way of the index.
 
 ## For one navigation
 

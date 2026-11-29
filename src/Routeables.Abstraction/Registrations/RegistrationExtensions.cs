@@ -473,12 +473,12 @@ public static partial class RegistrationExtensions
         // ActivatorUtilities gives a value to the first parameter that fits its type, whatever its name: "/products/{id}" would give its text to
         // a "category" parameter that comes before "id". A parameter with a default that precedes the one the value is named for, and whose type the
         // value fits, gets that default, so the value is left for its own parameter.
-        var named = list.Where(e => !string.IsNullOrEmpty(e.name) && e.value is not null).ToList();
+        var named = list.Where(e => !string.IsNullOrEmpty(e.Name) && e.Value is not null).ToList();
         if (named.Count == 0)
             return ordered;
 
         var constructor = type.GetConstructors()
-            .OrderByDescending(c => c.GetParameters().Count(p => named.Any(e => string.Equals(e.name, p.Name, StringComparison.OrdinalIgnoreCase))))
+            .OrderByDescending(c => c.GetParameters().Count(p => named.Any(e => string.Equals(e.Name, p.Name, StringComparison.OrdinalIgnoreCase))))
             .FirstOrDefault();
         if (constructor is null)
             return ordered;
@@ -489,16 +489,16 @@ public static partial class RegistrationExtensions
         for (var i = 0; i < parameters.Length; i++)
         {
             var parameter = parameters[i];
-            var own = named.FirstOrDefault(e => string.Equals(e.name, parameter.Name, StringComparison.OrdinalIgnoreCase) && parameter.ParameterType.IsInstanceOfType(e.value));
+            var own = named.FirstOrDefault(e => string.Equals(e.Name, parameter.Name, StringComparison.OrdinalIgnoreCase) && parameter.ParameterType.IsInstanceOfType(e.Value));
             if (own is not null)
             {
-                result.Add(own.value!);
-                consumed.Add(own.value!);
+                result.Add(own.Value!);
+                consumed.Add(own.Value!);
             }
             else if (parameter.HasDefaultValue && parameter.DefaultValue is { } fallback
                      && parameter.ParameterType.IsInstanceOfType(fallback)
-                     && named.Any(e => parameters.Skip(i + 1).Any(later => string.Equals(later.Name, e.name, StringComparison.OrdinalIgnoreCase))
-                                       && parameter.ParameterType.IsInstanceOfType(e.value)))
+                     && named.Any(e => parameters.Skip(i + 1).Any(later => string.Equals(later.Name, e.Name, StringComparison.OrdinalIgnoreCase))
+                                       && parameter.ParameterType.IsInstanceOfType(e.Value)))
             {
                 result.Add(fallback);
             }
@@ -515,9 +515,9 @@ public static partial class RegistrationExtensions
     internal static List<object> BindByName(IEnumerable<RouteableArgument> entries, IEnumerable<Dictionary<string, int>> constructors)
     {
         var list = entries.ToList();
-        var names = list.Where(e => !string.IsNullOrEmpty(e.name)).Select(e => e.name!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var names = list.Where(e => !string.IsNullOrEmpty(e.Name)).Select(e => e.Name!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (names.Count == 0)
-            return [.. list.Select(e => e.value!)];
+            return [.. list.Select(e => e.Value!)];
 
         // The constructor that matches the most names; its parameter order is the order of the values.
         var order = constructors
@@ -525,10 +525,10 @@ public static partial class RegistrationExtensions
             .FirstOrDefault();
 
         int Position(RouteableArgument e)
-            => order is not null && !string.IsNullOrEmpty(e.name) && order.TryGetValue(e.name, out var i) ? i : int.MaxValue;
+            => order is not null && !string.IsNullOrEmpty(e.Name) && order.TryGetValue(e.Name, out var i) ? i : int.MaxValue;
 
         // OrderBy is stable: values not named by a parameter keep the order they were given in.
-        return [.. list.OrderBy(Position).Select(e => e.value!)];
+        return [.. list.OrderBy(Position).Select(e => e.Value!)];
     }
 
     private static bool TakesRouter([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type type)
@@ -551,7 +551,7 @@ public static partial class RegistrationExtensions
         => services.RegisterFactory(route, lifetime, (sp, args) =>
         {
             var parameters = BindByName(typeof(TViewModel), args.ViewModelParameters
-                .Where(p => p.attribute == false && p.value is not null));
+                .Where(p => p.Attribute == false && p.Value is not null));
 
             // The router that routes is the one the view model receives, when it takes one and none was given: a page shown in a region routes that
             // region. (ActivatorUtilities rejects extra arguments that no constructor parameter takes, hence the check.)

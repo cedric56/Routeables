@@ -60,7 +60,7 @@ public class RouterEventsTests
 
         await GoToAllAsync(router, log, "A", "B", "C");
         await router.GoBackAsync(Ct);
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         await router.MoveToAsync(0, Ct);
         await router.MoveToAsync(2, Ct);
         await router.PopAsync(Ct);
@@ -176,7 +176,7 @@ public class RouterEventsTests
         var (routing, routed) = Observe(router);
 
         await router.GoBackAsync(Ct);                                  // empty
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         await router.PopAsync(Ct);
         await router.GoBackToRootAsync(Ct);
         await router.MoveToAsync(0, Ct);
@@ -247,7 +247,7 @@ public class RouterEventsTests
         await ExpectAsync(1, () => GoToAsync(router, "B", log));
         await ExpectAsync(1, () => GoToAsync(router, "C", log));
         await ExpectAsync(1, () => router.GoBackAsync(Ct));
-        await ExpectAsync(1, () => router.ForwardAsync(Ct));
+        await ExpectAsync(1, () => router.GoForwardAsync(Ct));
         await ExpectAsync(1, () => router.MoveToAsync(0, Ct));
         await ExpectAsync(0, () => router.MoveToAsync(0, Ct));                   // no-op: already there
         await ExpectAsync(1, () => router.MoveToAsync(2, Ct));

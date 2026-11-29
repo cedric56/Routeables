@@ -59,7 +59,7 @@ public abstract class RouterViewModelBase
         if (!CanGoForward())
             return;
 
-        var result = await _router.ForwardAsync();
+        var result = await _router.GoForwardAsync();
         if (result.Success)
             OnViewModelChanged(_router.CurrentViewModel);
     }

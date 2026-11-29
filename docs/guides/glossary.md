@@ -19,7 +19,7 @@ Four ideas are enough to start: a **route**, a **view**, a **region** and the **
 | History | The pages the router has shown, in order, so that Back and Forward have somewhere to go. See [History](history.md). |
 | Entry (history) | One page in the history: its view model, its view and its arguments. |
 | Entry (menu) | One line of a menu: a `RouteableMenuEntry` with a title, a route and, if needed, a region. A module adds its own with `AddMenuEntries`. |
-| Back and Pop | `GoBackAsync` returns to the previous page and keeps the page it left, so `ForwardAsync` can return to it. `PopAsync` returns and forgets the page it left. |
+| Back and Pop | `GoBackAsync` returns to the previous page and keeps the page it left, so `GoForwardAsync` can return to it. `PopAsync` returns and forgets the page it left. |
 | Guard | A rule that applies to every route change (`IRouteGuard`): the user must be signed in, a feature is off. It allows the change, redirects it or cancels it. See [Back, deep links, guards and diagnostics](system-integration.md). |
 | Leaving check | `CanLeaveAsync` on the page that is left. It can refuse, for example to keep unsaved changes. A guard looks at the page that is entered; the leaving check looks at the page that is left. |
 | Lifecycle | The calls a page receives: initialize, entering, entered, leaving, left, dispose. See [Lifecycle](lifecycle.md). |

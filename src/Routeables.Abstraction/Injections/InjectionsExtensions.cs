@@ -107,12 +107,12 @@ internal static partial class InjectionsExtensions
         var parameters = args.ViewParameters.ResolveAttributesParameters();
 
         var injection = sp.GetService<IRouteableInjection>();
-        if (injection is not null && injection.AttributeTypes.Count > 0 && args.ViewModelParameters.Any(e => e.attribute && e.name is not null))
+        if (injection is not null && injection.AttributeTypes.Count > 0 && args.ViewModelParameters.Any(e => e.Attribute && e.Name is not null))
         {
             var names = view.InjectablePropertyNames(sp, injection);
             foreach (var entry in args.ViewModelParameters)
-                if (entry.attribute && entry.name is not null && names.Contains(entry.name) && !parameters.Keys.Any(k => string.Equals(k, entry.name, StringComparison.OrdinalIgnoreCase)))
-                    parameters[entry.name] = entry.value; // a value the view was given, under any casing of the name, is not overwritten
+                if (entry.Attribute && entry.Name is not null && names.Contains(entry.Name) && !parameters.Keys.Any(k => string.Equals(k, entry.Name, StringComparison.OrdinalIgnoreCase)))
+                    parameters[entry.Name] = entry.Value; // a value the view was given, under any casing of the name, is not overwritten
         }
 
         return view.Inject(sp, parameters);
@@ -140,7 +140,7 @@ internal static partial class InjectionsExtensions
     /// Extracts the attribute-bound entries (e.g. query/[Parameter] values) as a name → value map.
     /// </summary>
     internal static Dictionary<string, object?> ResolveAttributesParameters(this IList<RouteableArgument> parameters)
-        => ToLastWins(parameters.Where(p => p.attribute == true).Select(p => (p.name!, p.value)));
+        => ToLastWins(parameters.Where(p => p.Attribute == true).Select(p => (p.Name!, p.Value)));
 
     // A name given twice (a value passed by hand and one from the address, "Tab" and "tab") is not an error: the last one wins.
     private static Dictionary<string, object?> ToLastWins(IEnumerable<(string name, object? value)> pairs)
@@ -156,7 +156,7 @@ internal static partial class InjectionsExtensions
     /// constructor arguments to <see cref="ActivatorUtilities"/>.
     /// </summary>
     internal static object[] ResolveViewParameters(this IList<RouteableArgument> parameters)
-        => parameters.Where(p => p.attribute == false && p.value is not null).Select(p => p.value!).ToArray();
+        => parameters.Where(p => p.Attribute == false && p.Value is not null).Select(p => p.Value!).ToArray();
 
     /// <summary>
     /// Gets the entry at <paramref name="index"/> cast to <typeparamref name="T"/>.
@@ -166,10 +166,10 @@ internal static partial class InjectionsExtensions
     internal static T Resolve<T>(this IList<RouteableArgument> args, int index)
     {
         // Positions are those of the constructor arguments, as ResolveViewParameters counts them. Property entries and entries without a value do not count.
-        var positional = args.Where(p => p.attribute == false && p.value is not null).ToList();
+        var positional = args.Where(p => p.Attribute == false && p.Value is not null).ToList();
         if (index < 0 || index >= positional.Count)
             throw new ArgumentException($"Invalid index: {index}, but there are {positional.Count} argument(s).");
-        var value = positional[index].value;
+        var value = positional[index].Value;
         return value is T t ? t :
             throw new InvalidCastException($"Expected an argument of type {typeof(T)}, but it is {value?.GetType().ToString() ?? "null"}.");
     }

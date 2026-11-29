@@ -77,7 +77,7 @@ public sealed class RouteablesDriver : INavigationDriver
 
     public Task BackAsync() => _router.GoBackAsync();
 
-    public Task ForwardAsync() => _router.ForwardAsync();
+    public Task ForwardAsync() => _router.GoForwardAsync();
 
     public async Task<bool> ClearHistoryAsync()
     {

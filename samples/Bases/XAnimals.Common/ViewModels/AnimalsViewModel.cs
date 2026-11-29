@@ -29,7 +29,7 @@ public abstract class AnimalsViewModel(IRouter router, IServiceProvider provider
     /// </summary>
     public Task OnEnteredAsync(IRouteableArgs context, CancellationToken ct = default)
     {
-        var inRegion = context.Values.Any(v => v.name == PageArguments.RegionKey) || !ReferenceEquals(_router, provider.GetRouter(null));
+        var inRegion = context.Values.Any(v => v.Name == PageArguments.RegionKey) || !ReferenceEquals(_router, provider.GetRouter(null));
         HostsDetail = !inRegion;
         return Task.CompletedTask;
     }

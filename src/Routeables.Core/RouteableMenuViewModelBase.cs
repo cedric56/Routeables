@@ -138,9 +138,9 @@ public abstract partial class RouteableMenuViewModelBase : RouterViewModelBase, 
     /// <summary>
     /// Whether the menu may be left; always <see langword="true"/> here.
     /// </summary>
-    /// <param name="ct">A cancellation token.</param>
+    /// <param name="cancellationToken">A cancellation token.</param>
     /// <returns><see langword="true"/>.</returns>
-    public virtual Task<bool> CanLeaveAsync(CancellationToken ct = default)
+    public virtual Task<bool> CanLeaveAsync(CancellationToken cancellationToken = default)
     {
         return Task.FromResult(true);
     }
@@ -149,8 +149,8 @@ public abstract partial class RouteableMenuViewModelBase : RouterViewModelBase, 
     /// Called when the menu is entered; does nothing here.
     /// </summary>
     /// <param name="args">The arguments of the route change.</param>
-    /// <param name="ct">A cancellation token.</param>
-    public virtual Task OnEnteringAsync(IRouteableArgs args, CancellationToken ct = default)
+    /// <param name="cancellationToken">A cancellation token.</param>
+    public virtual Task OnEnteringAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }
@@ -159,8 +159,8 @@ public abstract partial class RouteableMenuViewModelBase : RouterViewModelBase, 
     /// Called when the menu is left; does nothing here.
     /// </summary>
     /// <param name="args">The arguments of the route change.</param>
-    /// <param name="ct">A cancellation token.</param>
-    public virtual Task OnLeavingAsync(IRouteableArgs args, CancellationToken ct = default)
+    /// <param name="cancellationToken">A cancellation token.</param>
+    public virtual Task OnLeavingAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     {
         return Task.CompletedTask;
     }

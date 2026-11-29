@@ -94,7 +94,7 @@ public class RegionBindingDirectionTests
         Assert.Same(pages[0].View, shown.Last.View);
         Assert.Equal(RouteableDirection.Back, shown.Last.Change.Direction);
 
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         Assert.Same(pages[1].View, shown.Last.View);
         Assert.Equal(RouteableDirection.Forward, shown.Last.Change.Direction);
     }
@@ -240,7 +240,7 @@ public class RegionBindingDirectionTests
         Assert.Null(shown.Last.Change.Transition);
         Assert.Equal(RouteableDirection.Back, shown.Last.Change.Direction);
 
-        await router.ForwardAsync(Ct);
+        await router.GoForwardAsync(Ct);
         Assert.Same(RouteTransition.Slide, shown.Last.Change.Transition);
         Assert.Equal(RouteableDirection.Forward, shown.Last.Change.Direction);
     }
@@ -460,7 +460,7 @@ public class RegionBindingDirectionTests
         {
             await router.GoBackAsync(Ct);
             Assert.Equal(RouteableDirection.Back, shown.Last.Change.Direction);
-            await router.ForwardAsync(Ct);
+            await router.GoForwardAsync(Ct);
             Assert.Equal(RouteableDirection.Forward, shown.Last.Change.Direction);
         }
     }

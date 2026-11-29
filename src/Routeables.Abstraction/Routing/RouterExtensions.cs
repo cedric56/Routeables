@@ -53,13 +53,13 @@ public static class RouterExtensions
     /// neither is given). See <see cref="IRouter.GoToAsync"/>.
     /// </summary>
     public static Task<RouteableResult> GoToAsync(
-        this IServiceProvider provider, string url, string? region = null, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default)
-        => provider.GetRouter(region ?? args?.Region).GoToAsync(url, args, template, cancellationToken);
+        this IServiceProvider provider, string route, string? region = null, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default)
+        => provider.GetRouter(region ?? args?.Region).GoToAsync(route, args, template, cancellationToken);
 
     /// <summary>Goes to a registered route by its address, in the region named by <paramref name="args"/> (<c>RouteableArgs.Create().WithRegion("Form")</c>).</summary>
     public static Task<RouteableResult> GoToAsync(
-        this IServiceProvider provider, string url, IRouteableArgs args, string? template = null, CancellationToken cancellationToken = default)
-        => provider.GoToAsync(url, region: null, args, template, cancellationToken);
+        this IServiceProvider provider, string route, IRouteableArgs args, string? template = null, CancellationToken cancellationToken = default)
+        => provider.GoToAsync(route, region: null, args, template, cancellationToken);
 
     /// <summary>The current view model as a <typeparamref name="T"/>, or <see langword="null"/> when it is another type or none.</summary>
     public static T? GetCurrentViewModel<T>(this IRouter router) where T : class

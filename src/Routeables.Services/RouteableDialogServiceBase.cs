@@ -1,4 +1,6 @@
-﻿namespace Routeables.Services;
+﻿using Routeables.Abstraction;
+
+namespace Routeables.Services;
 
 /// <summary>
 /// The base of the dialog services of the hosts that draw one message box with the buttons they are given. A derived
@@ -13,35 +15,43 @@ public abstract class RouteableDialogServiceBase : IRouteableDialogService
     public abstract Task<int> ShowMessageAsync(string message, string title, string buttonText);
 
     /// <inheritdoc />
-    public Task ShowErrorAsync(Exception ex, string title = "Error")
+    public Task ShowErrorAsync(Exception ex, string? title = null)
     {
         ArgumentNullException.ThrowIfNull(ex);
-        return ShowMessageAsync(ex.Message, title, "Ok");
+        return ShowMessageAsync(ex.Message, title ?? RouteableTexts.Button("Error"), "Ok");
     }
 
     /// <inheritdoc />
-    public Task ShowOkAsync(string message, string title = "Title")
-        => ShowMessageAsync(message, title, "Ok");
+    public Task ShowOkAsync(string message, string? title = null)
+        => ShowMessageAsync(message, title ?? RouteableTexts.ApplicationTitle, "Ok");
 
     /// <inheritdoc />
-    public async Task<bool> ShowYesNoAsync(string message, string title = "Title")
-        => await ShowMessageAsync(message, title, "YesNo").ConfigureAwait(false) == 0;
+    public async Task<bool> ShowYesNoAsync(string message, string? title = null)
+        => await ShowMessageAsync(message, title ?? RouteableTexts.ApplicationTitle, "YesNo").ConfigureAwait(false) == 0;
 
     /// <inheritdoc />
-    public async Task<bool> ShowOkCancelAsync(string message, string title = "Title")
-        => await ShowMessageAsync(message, title, "OkCancel").ConfigureAwait(false) == 0;
+    public async Task<bool> ShowOkCancelAsync(string message, string? title = null)
+        => await ShowMessageAsync(message, title ?? RouteableTexts.ApplicationTitle, "OkCancel").ConfigureAwait(false) == 0;
 
     /// <inheritdoc />
-    public async Task<bool> ShowOkAbortAsync(string message, string title = "Title")
-        => await ShowMessageAsync(message, title, "OkAbort").ConfigureAwait(false) == 0;
+    public async Task<bool> ShowOkAbortAsync(string message, string? title = null)
+        => await ShowMessageAsync(message, title ?? RouteableTexts.ApplicationTitle, "OkAbort").ConfigureAwait(false) == 0;
 
     /// <inheritdoc />
-    public Task<int> ShowYesNoCancelAsync(string message, string title = "Title")
-        => ShowMessageAsync(message, title, "YesNoCancel");
+    public async Task<RouteableDialogAnswer> ShowYesNoCancelAsync(string message, string? title = null)
+        => Answer(await ShowMessageAsync(message, title ?? RouteableTexts.ApplicationTitle, "YesNoCancel").ConfigureAwait(false));
 
     /// <inheritdoc />
-    public Task<int> ShowYesNoAbortAsync(string message, string title = "Title")
-        => ShowMessageAsync(message, title, "YesNoAbort");
+    public async Task<RouteableDialogAnswer> ShowYesNoAbortAsync(string message, string? title = null)
+        => Answer(await ShowMessageAsync(message, title ?? RouteableTexts.ApplicationTitle, "YesNoAbort").ConfigureAwait(false));
+
+    // The third button, and a dialog closed without one (-1 on most hosts), are the same answer.
+    private static RouteableDialogAnswer Answer(int index) => index switch
+    {
+        0 => RouteableDialogAnswer.Yes,
+        1 => RouteableDialogAnswer.No,
+        _ => RouteableDialogAnswer.Cancel
+    };
     /// <inheritdoc />
     public abstract Task<RouteableContentDialogResult> ShowContentDialogAsync(RouteableContentDialog @params);
     /// <inheritdoc />

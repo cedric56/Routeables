@@ -105,6 +105,6 @@ public class RouterHistoryLimitTests
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
-        Assert.Equal(Routeables.Routing.Extensions.DefaultScopedHistoryLimit, scope.ServiceProvider.GetRequiredKeyedService<RouterHistory>("side").MaxSize);
+        Assert.Equal(Routeables.Routing.RoutingExtensions.DefaultScopedHistoryLimit, scope.ServiceProvider.GetRequiredKeyedService<RouterHistory>("side").MaxSize);
     }
 }

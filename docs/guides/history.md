@@ -7,7 +7,7 @@ Each router keeps a history of entries (view model, view and arguments):
 | Operation | Effect |
 | --- | --- |
 | `GoToAsync` (or `GoToRouteAsync`) | Pushes a new entry. Forward entries are cut off. The history has no limit by default (a scoped router keeps 50): it grows until entries are popped or erased (see below to set one) |
-| `GoBackAsync` / `ForwardAsync` | Moves the cursor. Nothing is removed, so a page you went back from stays alive for `Forward` |
+| `GoBackAsync` / `GoForwardAsync` | Moves the cursor. Nothing is removed, so a page you went back from stays alive for `Forward` |
 | `MoveToAsync(index)` | Moves the cursor to an entry |
 | `GoBackToAsync("/orders")`, `GoBackToAsync<TViewModel>()`, `GoBackToAsync(entry => ...)` | Moves the cursor to the nearest earlier entry that matches (route compared without the leading `/`, the query and the case); cancelled when none does. Later entries stay, as with `GoBackAsync` |
 | `GoToAsync("-")`, `GoToAsync("-/orders")` | The qualifier `-` goes back one page; `-/orders` goes back, then to `/orders`. The two steps are not one transaction: a route change requested without waiting for the first one (`GoToAsync("-/x")` and then `GoToAsync("/y")`) is queued between them, so the history ends as `/y` then `/x`; await the call, or use two calls in the order you want. A failure is not left half done: if `/orders` is refused or unknown, the router goes forward again to the page that was left (an unknown address is not a failure when `UseNotFoundRoute` is set: the page for missing addresses is shown, and the page that was left stays behind) (only when nothing else moved the history in the meantime), and the result says the second step failed. On the first page there is nothing to go back to: the result is cancelled and `/orders` is not opened. It makes a back button declarative on the XAML hosts: `<Button rt:RouteableLink.Route="-" />` |
@@ -20,7 +20,7 @@ Each router keeps a history of entries (view model, view and arguments):
 ```mermaid
 flowchart LR
     S0["A B C D, cursor on C"] -->|GoBackAsync| S1["A B C D, cursor on B: nothing removed"]
-    S1 -->|ForwardAsync| S0
+    S1 -->|GoForwardAsync| S0
     S1 -->|"GoToAsync E"| S2["A B E: C and D cut off and disposed"]
     S2 -->|"push F with a limit of 3"| S3["B E F: the oldest entry is dropped and disposed"]
 ```

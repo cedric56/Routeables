@@ -263,12 +263,12 @@ public static partial class RouteParser
         if (viewKeySet?.Contains(name) == true)
         {
             // A view key is for a property of the view (see viewKeys), never for a constructor argument.
-            args.ViewParameters.RemoveAll(e => string.Equals(e.name, name, StringComparison.OrdinalIgnoreCase));
+            args.ViewParameters.RemoveAll(e => string.Equals(e.Name, name, StringComparison.OrdinalIgnoreCase));
             args.ForView(new RouteableArgument(value, name, true));
         }
         else
         {
-            args.ViewModelParameters.RemoveAll(e => string.Equals(e.name, name, StringComparison.OrdinalIgnoreCase));
+            args.ViewModelParameters.RemoveAll(e => string.Equals(e.Name, name, StringComparison.OrdinalIgnoreCase));
             args.ForViewModel(new RouteableArgument(value, name, attribute ?? false));
         }
     }
@@ -302,8 +302,8 @@ public static partial class RouteParser
     // A named value appears once: adding one replaces the one with the same name (ignoring case), because Get<T> rejects duplicates.
     internal static void SetValue(List<RouteableArgument> values, RouteableArgument entry)
     {
-        if (!string.IsNullOrEmpty(entry.name))
-            values.RemoveAll(e => string.Equals(e.name, entry.name, StringComparison.OrdinalIgnoreCase));
+        if (!string.IsNullOrEmpty(entry.Name))
+            values.RemoveAll(e => string.Equals(e.Name, entry.Name, StringComparison.OrdinalIgnoreCase));
         values.Add(entry);
     }
 

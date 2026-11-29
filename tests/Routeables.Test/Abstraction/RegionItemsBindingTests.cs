@@ -36,7 +36,7 @@ public class RegionItemsBindingTests
         Assert.Single(lists[^1]);
         Assert.Same(router.CurrentView, lists[^1][^1]);
 
-        await router.ForwardAsync(ct);
+        await router.GoForwardAsync(ct);
         Assert.Equal(2, lists[^1].Count);
 
         await router.PopAsync(ct);

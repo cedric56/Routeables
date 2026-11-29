@@ -61,7 +61,7 @@ public class RandomizedRouteAndStateTests
             {
                 if (k == "path") continue;
                 var got = args != null && args.ViewModelParameters != null && args.ViewParameters != null ?
-                    args.ViewModelParameters.Concat(args.ViewParameters).FirstOrDefault(p => p.name == k)?.value : null;
+                    args.ViewModelParameters.Concat(args.ViewParameters).FirstOrDefault(p => p.Name == k)?.Value : null;
                 if (!Equals(got?.ToString(), v?.ToString())) bad.Add($"VALUE {t} {k}: expected [{v}] got [{got}] route={route}");
             }
         }
@@ -182,7 +182,7 @@ public class RandomizedRouterTests
                                 break;
                             }
                         case 3: { var ok = idx > 0; var res = await router.GoBackAsync(TestContext.Current.CancellationToken); if (res.Success != ok) bad.Add($"seed {seed} step {step} back success={res.Success} expected {ok} ops={ops}"); if (res.Success) idx--; break; }
-                        case 4: { var ok = idx >= 0 && idx < model.Count - 1; var res = await router.ForwardAsync(TestContext.Current.CancellationToken); if (res.Success != ok) bad.Add($"seed {seed} step {step} forward success={res.Success} expected {ok} ops={ops}"); if (res.Success) idx++; break; }
+                        case 4: { var ok = idx >= 0 && idx < model.Count - 1; var res = await router.GoForwardAsync(TestContext.Current.CancellationToken); if (res.Success != ok) bad.Add($"seed {seed} step {step} forward success={res.Success} expected {ok} ops={ops}"); if (res.Success) idx++; break; }
                         case 5: { var ok = idx > 0; var res = await router.PopAsync(TestContext.Current.CancellationToken); if (res.Success != ok) bad.Add($"seed {seed} step {step} pop success={res.Success} expected {ok} ops={ops}"); if (res.Success) { model.RemoveRange(idx, model.Count - idx); idx--; } break; }
                         case 6: { var ok = idx > 0 || model.Count > 1; var res = await router.GoBackToRootAsync(TestContext.Current.CancellationToken); if (res.Success != ok) bad.Add($"seed {seed} step {step} root success={res.Success} expected {ok} ops={ops}"); if (res.Success) { model.RemoveRange(1, model.Count - 1); idx = 0; } break; }
                         case 7: { if (model.Count == 0) break; var to = r.Next(0, model.Count); var ok = to != idx; var res = await router.MoveToAsync(to, TestContext.Current.CancellationToken); if (res.Success != ok) bad.Add($"seed {seed} step {step} moveto success={res.Success} expected {ok} ops={ops}"); if (res.Success) idx = to; break; }

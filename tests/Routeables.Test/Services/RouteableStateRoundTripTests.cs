@@ -39,7 +39,7 @@ public class RouteableStateRoundTripTests
     }
 
     private static object? ValueOf(IRouter router, string name)
-        => router.History.Current!.Args.Values.Where(v => v.name == name).Select(v => v.value).SingleOrDefault();
+        => router.History.Current!.Args.Values.Where(v => v.Name == name).Select(v => v.Value).SingleOrDefault();
 
     [Fact]
     public async Task The_values_a_page_was_reached_with_come_back_with_their_type()

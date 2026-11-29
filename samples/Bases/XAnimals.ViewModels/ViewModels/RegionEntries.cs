@@ -81,5 +81,5 @@ public static class RegionEntries
     public static string DescriptionOf(IHistoryEntry? entry) => ValueOf(entry, DescriptionKey) ?? string.Empty;
 
     private static string? ValueOf(IHistoryEntry? entry, string key)
-        => entry?.Args.Values.FirstOrDefault(v => v.name == key)?.value as string;
+        => entry?.Args.Values.FirstOrDefault(v => v.Name == key)?.Value as string;
 }

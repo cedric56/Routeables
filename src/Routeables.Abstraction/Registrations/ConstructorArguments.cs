@@ -41,8 +41,8 @@ public sealed class ConstructorArguments
         ArgumentNullException.ThrowIfNull(parameterNames);
 
         var values = args.ViewModelParameters
-            .Where(p => p.attribute == false && p.value is not null)
-            .Select(p => (Name: string.IsNullOrEmpty(p.name) ? null : p.name, Value: p.value!))
+            .Where(p => p.Attribute == false && p.Value is not null)
+            .Select(p => (Name: string.IsNullOrEmpty(p.Name) ? null : p.Name, Value: p.Value!))
             .ToList();
 
         if (takesRouter && args.Router is { } router && !values.Any(v => v.Value is IRouter))
@@ -57,7 +57,7 @@ public sealed class ConstructorArguments
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(args);
 
-        var values = args.ViewParameters.Where(p => p.attribute == false && p.value is not null).Select(p => ((string?)null, p.value!)).ToList();
+        var values = args.ViewParameters.Where(p => p.Attribute == false && p.Value is not null).Select(p => ((string?)null, p.Value!)).ToList();
         return new ConstructorArguments(provider, typeName, values, []);
     }
 

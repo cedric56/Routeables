@@ -242,7 +242,7 @@ internal partial class Router
     public Task<RouteableResult> GoToRouteAsync(RouteableRouteRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        var viewKeys = request.ViewKeys ?? [];
+        string[] viewKeys = [.. request.ViewKeys ?? []];
 
         if (request.Entry is { } entry)
             return request.ViewModelType is { } entryType

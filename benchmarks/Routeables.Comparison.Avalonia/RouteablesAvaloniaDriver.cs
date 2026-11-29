@@ -62,7 +62,7 @@ public sealed class RouteablesAvaloniaDriver : INavigationDriver
     public async Task ForwardAsync()
     {
         await StartAsync();
-        await _router.ForwardAsync();
+        await _router.GoForwardAsync();
         Flush();
     }
 

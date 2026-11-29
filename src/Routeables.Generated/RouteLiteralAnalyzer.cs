@@ -80,7 +80,10 @@ public sealed class RouteLiteralAnalyzer : DiagnosticAnalyzer
                 return;
             if (Argument(invocation, "template") is not null)
                 return; // the route to go to is given by the template
-            if (Argument(invocation, "url") is { } url && url.Value.ConstantValue is { HasValue: true, Value: string text })
+            // The address is the parameter "route" of the GoToAsync that are not generic (the "route" of GoToAsync<TViewModel> is something else:
+            // the name a view model is registered under). "url" is the name it had before 3.0, for an application on an older Routeables.Abstraction.
+            var address = method.IsGenericMethod ? null : Argument(invocation, "route") ?? Argument(invocation, "url");
+            if (address is { } route && route.Value.ConstantValue is { HasValue: true, Value: string text })
                 findings.Calls.Add((text, invocation.Syntax.GetLocation()));
             return;
         }

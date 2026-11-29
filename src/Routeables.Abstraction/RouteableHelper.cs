@@ -23,7 +23,7 @@ public static class RouteableHelper
     /// <c>await</c> is back on the UI context (it can set a property bound to the view); use <c>Task.Run</c> inside it for work that
     /// must leave the UI thread.
     /// <code>
-    /// public override Task OnEnteringAsync(IRouteableArgs args, CancellationToken ct = default)
+    /// public override Task OnEnteringAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     /// {
     ///     AsyncHelper.FireAndForget(async () =>
     ///     {

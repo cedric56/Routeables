@@ -479,7 +479,7 @@ public class RouteableUrlSyncHistoryTests
         await f.Router.GoBackAsync(TestContext.Current.CancellationToken);
         await Fixture.Until(() => f.Scripts.Moves.Count == 1);
 
-        await f.Router.ForwardAsync(TestContext.Current.CancellationToken);
+        await f.Router.GoForwardAsync(TestContext.Current.CancellationToken);
         await Fixture.Until(() => f.Scripts.Moves.Count == 2);
 
         Assert.Equal(2, f.Scripts.Moves.Count);
@@ -498,7 +498,7 @@ public class RouteableUrlSyncHistoryTests
         f.Navigation.Calls.Clear();
         f.Scripts.Moves.Clear();
 
-        await f.Router.ForwardAsync(TestContext.Current.CancellationToken);
+        await f.Router.GoForwardAsync(TestContext.Current.CancellationToken);
 
         Assert.Empty(f.Scripts.Moves);
         Assert.Equal(("/detail/1", true), f.Navigation.Calls.Last());          // replaced, not history.go

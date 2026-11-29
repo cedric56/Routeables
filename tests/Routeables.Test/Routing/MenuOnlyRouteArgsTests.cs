@@ -37,7 +37,7 @@ public class MenuOnlyRouteArgsTests
 
         Assert.True(result.Success, result.Exception?.ToString());
         Assert.IsType<FakeViewFor>(router.CurrentView);
-        var values = router.History.Current!.Args.Values.ToDictionary(v => v.name!, v => v.value);
+        var values = router.History.Current!.Args.Values.ToDictionary(v => v.Name!, v => v.Value);
         Assert.Equal("mail", values["source"]);
         Assert.Equal("2", values["tab"]?.ToString());
     }
@@ -75,7 +75,7 @@ public class MenuOnlyRouteArgsTests
         await router.GoToAsync("/settings?tab=2", cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal("/settings?tab=2", router.History.Current!.Args.Route);
-        Assert.Equal("2", router.History.Current.Args.Values.Single(v => v.name == "tab").value?.ToString());
+        Assert.Equal("2", router.History.Current.Args.Values.Single(v => v.Name == "tab").Value?.ToString());
     }
 
     [Fact]
@@ -97,11 +97,11 @@ public class MenuOnlyRouteArgsTests
 
         Assert.True(result.Success, result.Exception?.ToString());
         var shown = router.History.Current!.Args;
-        Assert.Equal("caller", shown.ViewModelParameters.Single(v => v.name == "mode").value?.ToString());
-        Assert.Equal("entry", shown.ViewModelParameters.Single(v => v.name == "kept").value?.ToString());
-        Assert.Equal("caller", shown.ViewParameters.Single(v => v.name == "theme").value?.ToString());
-        Assert.Equal("caller", shown.Values.Single(v => v.name == "level").value?.ToString());
+        Assert.Equal("caller", shown.ViewModelParameters.Single(v => v.Name == "mode").Value?.ToString());
+        Assert.Equal("entry", shown.ViewModelParameters.Single(v => v.Name == "kept").Value?.ToString());
+        Assert.Equal("caller", shown.ViewParameters.Single(v => v.Name == "theme").Value?.ToString());
+        Assert.Equal("caller", shown.Values.Single(v => v.Name == "level").Value?.ToString());
         // What the entry holds is not changed by the navigation.
-        Assert.Equal("entry", entry.Arguments.ViewModelParameters.Single(v => v.name == "mode").value?.ToString());
+        Assert.Equal("entry", entry.Arguments.ViewModelParameters.Single(v => v.Name == "mode").Value?.ToString());
     }
 }

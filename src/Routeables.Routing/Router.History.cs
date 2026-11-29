@@ -65,7 +65,7 @@ internal partial class Router
     }
 
     /// <inheritdoc />
-    public async Task<RouteableResult> ForwardAsync(CancellationToken cancellationToken = default)
+    public async Task<RouteableResult> GoForwardAsync(CancellationToken cancellationToken = default)
     {
         return await RunGatedAsync(cancellationToken, token =>
             MoveAsync(RouteableKind.Forward, history.PeekForward(),

@@ -8,7 +8,7 @@ namespace Routeables.Routing;
 /// registration on <see cref="IServiceCollection"/>, and view/view-model/modal resolution
 /// on <see cref="IServiceProvider"/>.
 /// </summary>
-public static class Extensions
+public static class RoutingExtensions
 {
     /// <summary>The history limit of a <see cref="ServiceLifetime.Scoped"/> router (a server session) when <see cref="LimitHistory"/> was not called.</summary>
     internal const int DefaultScopedHistoryLimit = 50;

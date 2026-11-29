@@ -10,6 +10,15 @@ All notable changes to the Routeables packages. The format follows [Keep a Chang
 
 What an application on 2.1.0 has to change; each line is detailed in the sections below.
 
+- **`IRouter.ForwardAsync` is `GoForwardAsync`**, like `GoBackAsync`, `CanGoForward` and `GoBackToRootAsync`. `RegionLayout.BackAsync` and `ForwardAsync` keep their names.
+- **`RouteableArgument` and `RouteableSystemNotificationAction` have properties in Pascal case**: `Value`, `Name`, `Attribute` (they were `value`, `name`, `attribute`) and `Caption`, `Tag`. A module compiled against 2.x that reads them must be compiled again.
+- **Parameter names**: the address of `GoToAsync` and `GoToForResultAsync` is `route` (it was `url`), and the token of `IRouteable`, `IInitializeAsync`, `IRouteableTypedInitializer` and of the base classes of the views and the menus is `cancellationToken` (it was `ct`). Only a call that names the argument (`url: "/orders"`, `ct: token`) changes; an override keeps the name it wants.
+- **Types that were public by accident are internal or gone**: `PageStackPlanner`, `PageStackStep`, `PageStackStepKind`, `RegionErrors`, and the text helpers of `Routeables.Avalonia` (`SplitOnCapitals`; `ToEnum<T>` is removed).
+- **`RouteableCommand`, `RouteableContentDialog` and `RouteableTaskDialog` are sealed.**
+- **The two classes named `Extensions` have names**: `Routeables.Routing.RoutingExtensions` and `Routeables.Core.EnvironmentExtensions`. Their methods are extension methods, so only a call written `Extensions.AddRegion(...)` changes.
+- **Dialogs**: `ShowYesNoCancelAsync` and `ShowYesNoAbortAsync` return a `RouteableDialogAnswer` (`Yes`, `No`, `Cancel`), no longer an index; a dialog closed without a button is `Cancel` on every host. The `title` of the `Show...Async` methods is `null` by default: the title is then `RouteableTexts.ApplicationTitle` (the word `Error`, translated by `RouteableTexts.ButtonTranslator`, for `ShowErrorAsync`). It was the text `"Title"`.
+- **`RouteableRouteRequest.ViewKeys`** is an `IReadOnlyList<string>`, no longer an array.
+- **`RouteableParameters`** is a sealed dictionary by its interfaces (`IDictionary<string, object?>`), it no longer inherits from `Dictionary<string, object?>`.
 - **ASP.NET Core**: `RouteableInteractions.AnswerAsync(int)` and `ContinueAsync(Action)` are removed. Use `AnswerAsync(int, long)` and `ContinueAsync(Action, long)`, with the identifier the form sends back.
 - **Blazor**: the `AppNotificationOptions` of `Routeables.Blazor` is removed. Use the one of `Routeables.Native` (`using Routeables.Native;`), which has the same properties and more.
 - **Avalonia**: the system notifications come from `Routeables.Native`, no longer from Avalonia.Labs.Notifications. Turn them on with `AppBuilder.WithAppNotifications()`; an Android or iOS head references `Routeables.Avalonia` directly.

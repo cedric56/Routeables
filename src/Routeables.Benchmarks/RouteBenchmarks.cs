@@ -58,7 +58,7 @@ public class RouteBenchmarks
     {
         if (!router.CanGoBack) return;
         Bench.Ok(await router.GoBackAsync());
-        Bench.Ok(await router.ForwardAsync());
+        Bench.Ok(await router.GoForwardAsync());
     }
 
     /// <summary>Push a page then leave it for good: the drill-down pattern.</summary>

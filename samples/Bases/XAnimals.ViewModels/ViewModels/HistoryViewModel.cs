@@ -101,7 +101,7 @@ public class HistoryViewModel : ViewModelBase, IRouteable, IDisposable
     /// <summary>Whether <see cref="IRouter.GoBackAsync"/> (and <see cref="IRouter.PopAsync"/>) has an entry to go to.</summary>
     public bool CanGoBack => _region.CanGoBack;
 
-    /// <summary>Whether <see cref="IRouter.ForwardAsync"/> has an entry to go to: only entries left with Back can be reached.</summary>
+    /// <summary>Whether <see cref="IRouter.GoForwardAsync"/> has an entry to go to: only entries left with Back can be reached.</summary>
     public bool CanGoForward => _region.CanGoForward;
 
     private AnimalsViewModel? Page => _region.CurrentViewModel as AnimalsViewModel;
@@ -176,7 +176,7 @@ public class HistoryViewModel : ViewModelBase, IRouteable, IDisposable
     public Task BackAsync() => RunAsync("Back", _region.GoBackAsync());
 
     /// <summary>Moves the cursor forward one entry (only after a Back).</summary>
-    public Task ForwardAsync() => RunAsync("Forward", _region.ForwardAsync());
+    public Task ForwardAsync() => RunAsync("Forward", _region.GoForwardAsync());
 
     /// <summary>Goes back one entry and forgets the one it left: it cannot be reached with Forward.</summary>
     public Task PopAsync() => RunAsync("Pop", _region.PopAsync());

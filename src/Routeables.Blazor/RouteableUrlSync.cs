@@ -348,7 +348,7 @@ public sealed class RouteableUrlSync(NavigationManager navigation, IRouter route
         }
         else if (move == Move.Forward)
         {
-            result = await router.ForwardAsync(cancellationToken);
+            result = await router.GoForwardAsync(cancellationToken);
             Moved(result);
         }
         else if (move == Move.Jump)

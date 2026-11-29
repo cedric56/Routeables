@@ -42,7 +42,7 @@ public sealed partial class SystemNotificationCenter
             await BrowserReadyAsync();
 
             // The actions as flat triplets (caption, tag, icon): only strings cross the interop.
-            var actions = notification.Actions?.SelectMany(a => new[] { a.caption, a.tag, a.Icon ?? string.Empty }).ToArray() ?? [];
+            var actions = notification.Actions?.SelectMany(a => new[] { a.Caption, a.Tag, a.Icon ?? string.Empty }).ToArray() ?? [];
             await BrowserShow((int)notification.Id, notification.Title, notification.Message, notification.Icon ?? options.DefaultIcon, notification.Tag,
                 notification.Expiration?.TotalMilliseconds ?? 0, actions, notification.ReplyActionTag);
         }

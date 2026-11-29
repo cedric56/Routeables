@@ -549,8 +549,8 @@ jobs:
 
   # What the public API of the packages promises (VERSIONING.md): the packages are packed and compared with the last published version
   # (ApiBaselineVersion, Directory.Build.props). A removed or changed public member is reported here before a minor or a patch carries it.
-  # It blocks: a difference that is wanted (a major version) goes in a CompatibilitySuppressions.xml:
-  # dotnet pack -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=2.1.0 -p:ApiCompatGenerateSuppressionFile=true
+  # It blocks. A major version is allowed to break (VERSIONING.md): while VersionPrefix is a major above the baseline, there is nothing to
+  # compare, and the job says so and passes. It compares again once ApiBaselineVersion is set to the version that was published.
   api-compatibility:
     name: API compatibility with the last release
     runs-on: ubuntu-latest
@@ -569,7 +569,12 @@ jobs:
       - name: Pack with the validation of the package
         run: |
           baseline=$(grep -o '<ApiBaselineVersion>[^<]*' Directory.Build.props | sed 's/<ApiBaselineVersion>//')
-          echo "Baseline: $baseline"
+          version=$(grep -o '<VersionPrefix>[^<]*' Directory.Build.props | sed 's/<VersionPrefix>//')
+          echo "Baseline: $baseline, version: $version"
+          if [ "${version%%.*}" -gt "${baseline%%.*}" ]; then
+            echo "::notice::$version is a major version above $baseline: the public API is not compared."
+            exit 0
+          fi
           for project in Routeables.Abstraction Routeables.Core; do
             dotnet pack "src/$project/$project.csproj" -c Release -o artifacts \
               -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion="$baseline"

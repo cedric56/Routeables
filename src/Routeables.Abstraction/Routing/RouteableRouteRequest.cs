@@ -25,7 +25,7 @@ public sealed class RouteableRouteRequest
     public IRouteableMenuEntry? Entry { get; init; }
 
     /// <summary>Names of the route values that go to the view (a property marked <c>[Parameter]</c>, <c>[QueryProperty]</c> or <c>[RouteableParameter]</c>) instead of the view model.</summary>
-    public string[] ViewKeys { get; init; } = [];
+    public IReadOnlyList<string> ViewKeys { get; init; } = [];
 
     /// <summary>
     /// The values of the route, for a request that has a view model type and no <see cref="Route"/>: the router finds the template

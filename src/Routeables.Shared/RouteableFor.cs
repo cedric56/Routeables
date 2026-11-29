@@ -156,7 +156,7 @@ public partial class RouteableFor : UserControl, IRouteableFor, IRouteable, IDis
 #endif
 
     /// <inheritdoc />
-    public virtual Task<bool> CanLeaveAsync(CancellationToken ct = default) => Task.FromResult(true);
+    public virtual Task<bool> CanLeaveAsync(CancellationToken cancellationToken = default) => Task.FromResult(true);
 
     private object? _subscribed;
 
@@ -186,7 +186,7 @@ public partial class RouteableFor : UserControl, IRouteableFor, IRouteable, IDis
     }
 
     /// <inheritdoc />
-    public virtual Task InitializeAsync(IRouteableArgs args, CancellationToken ct = default)
+    public virtual Task InitializeAsync(IRouteableArgs args, CancellationToken cancellationToken = default)
     {
         Subscribe();
         // Initialize runs again when a cached view is shown again: keep one subscription, not one more each time.
@@ -200,10 +200,10 @@ public partial class RouteableFor : UserControl, IRouteableFor, IRouteable, IDis
     }
 
     /// <inheritdoc />
-    public virtual Task OnLeavingAsync(IRouteableArgs args, CancellationToken ct = default) => Task.CompletedTask;
+    public virtual Task OnLeavingAsync(IRouteableArgs args, CancellationToken cancellationToken = default) => Task.CompletedTask;
 
     /// <inheritdoc />
-    public virtual Task OnEnteringAsync(IRouteableArgs args, CancellationToken ct = default) => Task.CompletedTask;
+    public virtual Task OnEnteringAsync(IRouteableArgs args, CancellationToken cancellationToken = default) => Task.CompletedTask;
 
 #if ROUTEABLE_UNO
     /// <summary>Stops following the lock of the menu view model.</summary>

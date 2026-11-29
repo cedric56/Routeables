@@ -8,7 +8,7 @@ namespace Routeables.Services;
 /// WinUI's ContentDialog so platform adapters can map these properties
 /// directly onto their native dialog control.
 /// </summary>
-public class RouteableContentDialog
+public sealed class RouteableContentDialog
 {
     /// <summary>
     /// Gets or sets the title text shown at the top of the dialog.

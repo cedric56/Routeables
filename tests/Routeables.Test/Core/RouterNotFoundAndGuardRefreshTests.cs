@@ -90,7 +90,7 @@ public class RouterNotFoundAndGuardRefreshTests
 
         Assert.True(result.Success);
         Assert.IsType<SecondViewModel>(router.CurrentViewModel);
-        var asked = router.History.Current!.Args.Values.Single(v => v.name == RouteableNotFound.UrlValue).value;
+        var asked = router.History.Current!.Args.Values.Single(v => v.Name == RouteableNotFound.UrlValue).Value;
         Assert.Equal("/nope?x=1", asked);
     }
 

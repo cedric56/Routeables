@@ -110,7 +110,6 @@ public class DialogsViewModel : ViewModelBase
         Result = $"Answer: {(ok ? "OK" : "Abort")}.";
     }
 
-    // The index is the button: 0 = Yes, 1 = No, 2 = Cancel (or Abort).
     public async Task ShowYesNoCancelAsync()
     {
         var answer = await _dialogs.ShowYesNoCancelAsync("Save your changes before leaving?", "Unsaved changes");
@@ -123,7 +122,7 @@ public class DialogsViewModel : ViewModelBase
         Result = $"Answer: {Name(answer, "Abort")}.";
     }
 
-    private static string Name(int answer, string third) => answer switch { 0 => "Yes", 1 => "No", 2 => third, _ => "none" };
+    private static string Name(RouteableDialogAnswer answer, string third) => answer switch { RouteableDialogAnswer.Yes => "Yes", RouteableDialogAnswer.No => "No", _ => third };
 
 
     public async Task ShowContentDialogAsync()

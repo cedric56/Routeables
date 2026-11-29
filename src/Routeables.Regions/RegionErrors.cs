@@ -1,7 +1,7 @@
 namespace Routeables.Regions;
 
 /// <summary>The errors that every region host reports the same way.</summary>
-public static class RegionErrors
+internal static class RegionErrors
 {
     /// <summary>
     /// A view has one parent. Says who holds it, instead of the bare "already the child of another element" of the framework.

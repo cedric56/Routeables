@@ -7,7 +7,7 @@ namespace Routeables.Tests.Core;
 
 /// <summary>
 /// <see cref="Routeables.Core.RouterViewModelBase.GoBackAsync"/> / <see cref="Routeables.Core.RouterViewModelBase.GoForwardAsync"/> on a real
-/// <see cref="Router"/>. These used to pass the <see cref="RouteableResult"/> returned by BackAsync / ForwardAsync to
+/// <see cref="Router"/>. These used to pass the <see cref="RouteableResult"/> returned by BackAsync / GoForwardAsync to
 /// OnViewModelChanged, so the active view model was never found.
 /// </summary>
 public class RouterViewModelBaseTests

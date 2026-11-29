@@ -94,7 +94,7 @@ public sealed class HeadlessTransitionTests(HeadlessApp app)
         await UntilAsync(() => screen.Main.Content is PageBView);
         await Default(provider).GoBackAsync();
         await UntilAsync(() => screen.Main.Content is PageAView);
-        await Default(provider).ForwardAsync();
+        await Default(provider).GoForwardAsync();
         await UntilAsync(() => screen.Main.Content is PageBView);
     });
 
@@ -122,7 +122,7 @@ public sealed class HeadlessTransitionTests(HeadlessApp app)
         }
         await Default(provider).GoBackAsync();
         await Default(provider).GoBackAsync();
-        await Default(provider).ForwardAsync();
+        await Default(provider).GoForwardAsync();
         await UntilAsync(() => screen.Main.Content is PageAView or PageBView);
         Assert.True(Default(provider).CurrentView == screen.Main.Content);
     });
@@ -314,7 +314,7 @@ public sealed class HeadlessTransitionTests(HeadlessApp app)
         await UntilAsync(() => screen.Main.Content is PageBView);
         Assert.True((await Default(provider).GoBackAsync()).Success);
         await UntilAsync(() => screen.Main.Content is PageAView);
-        Assert.True((await Default(provider).ForwardAsync()).Success);
+        Assert.True((await Default(provider).GoForwardAsync()).Success);
         await UntilAsync(() => screen.Main.Content is PageBView);
     });
 

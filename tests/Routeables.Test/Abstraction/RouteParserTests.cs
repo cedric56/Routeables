@@ -20,12 +20,12 @@ public class RouteParserTests
             args);
 
         Assert.True(matched);
-        Assert.Equal(12, args.ViewModelParameters.Single(x => x.name == "intValue").value);
-        Assert.Equal(2147483648L, args.ViewModelParameters.Single(x => x.name == "longValue").value);
-        Assert.Equal(true, args.ViewModelParameters.Single(x => x.name == "enabled").value);
-        Assert.Equal(id, args.ViewModelParameters.Single(x => x.name == "id").value);
-        Assert.Equal(1234.56m, args.ViewModelParameters.Single(x => x.name == "price").value);
-        Assert.Equal(250d, args.ViewModelParameters.Single(x => x.name == "ratio").value);
+        Assert.Equal(12, args.ViewModelParameters.Single(x => x.Name == "intValue").Value);
+        Assert.Equal(2147483648L, args.ViewModelParameters.Single(x => x.Name == "longValue").Value);
+        Assert.Equal(true, args.ViewModelParameters.Single(x => x.Name == "enabled").Value);
+        Assert.Equal(id, args.ViewModelParameters.Single(x => x.Name == "id").Value);
+        Assert.Equal(1234.56m, args.ViewModelParameters.Single(x => x.Name == "price").Value);
+        Assert.Equal(250d, args.ViewModelParameters.Single(x => x.Name == "ratio").Value);
     }
 
     [Fact]
@@ -41,17 +41,17 @@ public class RouteParserTests
 
         Assert.True(matched);
         var tab = Assert.Single(args.ViewParameters);
-        Assert.Equal("tab", tab.name);
-        Assert.Equal("items", tab.value);
-        Assert.True(tab.attribute); // a key of the view is for a property of the view
+        Assert.Equal("tab", tab.Name);
+        Assert.Equal("items", tab.Value);
+        Assert.True(tab.Attribute); // a key of the view is for a property of the view
 
-        Assert.Equal(true, args.ViewModelParameters.Single(x => x.name == "enabled").value);
+        Assert.Equal(true, args.ViewModelParameters.Single(x => x.Name == "enabled").Value);
 
         // Not declared: a neutral value for the lifecycle hooks, never a constructor argument or an injected property.
-        Assert.DoesNotContain(args.ViewModelParameters, x => x.name == "source");
-        Assert.DoesNotContain(args.ViewParameters, x => x.name == "source");
-        var source = Assert.Single(args.Values, x => x.name == "source");
-        Assert.Equal("mail", source.value);
+        Assert.DoesNotContain(args.ViewModelParameters, x => x.Name == "source");
+        Assert.DoesNotContain(args.ViewParameters, x => x.Name == "source");
+        var source = Assert.Single(args.Values, x => x.Name == "source");
+        Assert.Equal("mail", source.Value);
     }
 
     [Fact]
@@ -61,8 +61,8 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("s/{q}?{tab?}", "s/a}b?tab=2", args, "tab"));
 
-        Assert.Equal("a}b", args.ViewModelParameters.Concat(args.ViewParameters).Single(x => x.name == "q").value);
-        Assert.Equal("2", args.ViewParameters.Single(x => x.name == "tab").value);
+        Assert.Equal("a}b", args.ViewModelParameters.Concat(args.ViewParameters).Single(x => x.Name == "q").Value);
+        Assert.Equal("2", args.ViewParameters.Single(x => x.Name == "tab").Value);
     }
 
     [Fact]
@@ -94,8 +94,8 @@ public class RouteParserTests
             args);
 
         Assert.True(matched);
-        Assert.Equal("a b", args.ViewModelParameters.Single(x => x.name == "name").value);
-        Assert.Equal("last value", args.ViewModelParameters.Single(x => x.name == "tag").value);
+        Assert.Equal("a b", args.ViewModelParameters.Single(x => x.Name == "name").Value);
+        Assert.Equal("last value", args.ViewModelParameters.Single(x => x.Name == "tag").Value);
     }
 
     [Fact]
@@ -105,8 +105,8 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("list?mode=grid", "list?mode=grid&utm=a", args));
 
-        Assert.DoesNotContain(args.Values, e => e.name == "mode");
-        Assert.Contains(args.Values, e => e.name == "utm");
+        Assert.DoesNotContain(args.Values, e => e.Name == "mode");
+        Assert.Contains(args.Values, e => e.Name == "utm");
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("search?{q?}", "search?q=", args));
 
-        Assert.DoesNotContain(args.Values, e => e.name == "q");
+        Assert.DoesNotContain(args.Values, e => e.Name == "q");
     }
 
     [Fact]
@@ -126,7 +126,7 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("orders/{id:int}", "orders/7", args));
 
-        Assert.Equal(7, Assert.Single(args.ViewModelParameters, e => e.name == "id").value);
+        Assert.Equal(7, Assert.Single(args.ViewModelParameters, e => e.Name == "id").Value);
     }
 
     [Fact]
@@ -136,7 +136,7 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("s/{q}", "s/a?Tab=privacy", args));
 
-        Assert.Equal("privacy", Assert.Single(args.Values, e => string.Equals(e.name, "tab", StringComparison.OrdinalIgnoreCase)).value);
+        Assert.Equal("privacy", Assert.Single(args.Values, e => string.Equals(e.Name, "tab", StringComparison.OrdinalIgnoreCase)).Value);
     }
 
     [Fact]
@@ -146,8 +146,8 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("files/{name}?{tag}", "files/a+b?tag=x+y%2Bz", args));
 
-        Assert.Equal("a+b", args.ViewModelParameters.Single(x => x.name == "name").value); // a path segment is not a query
-        Assert.Equal("x y+z", args.ViewModelParameters.Single(x => x.name == "tag").value); // + is a space, %2B is a plus
+        Assert.Equal("a+b", args.ViewModelParameters.Single(x => x.Name == "name").Value); // a path segment is not a query
+        Assert.Equal("x y+z", args.ViewModelParameters.Single(x => x.Name == "tag").Value); // + is a space, %2B is a plus
     }
 
     [Theory]
@@ -160,7 +160,7 @@ public class RouteParserTests
 
         var back = RouteableArgs.Create();
         Assert.True(RouteParser.TryMatch("files?{tag}", address, back));
-        Assert.Equal(value, back.ViewModelParameters.Single(x => x.name == "tag").value);
+        Assert.Equal(value, back.ViewModelParameters.Single(x => x.Name == "tag").Value);
     }
 
     [Fact]
@@ -196,7 +196,7 @@ public class RouteParserTests
         var args = RouteableArgs.Create();
 
         Assert.True(RouteParser.TryMatch("files/{name}", "files/a%2Fb", args));
-        Assert.Equal("a/b", args.ViewModelParameters.Single(x => x.name == "name").value);
+        Assert.Equal("a/b", args.ViewModelParameters.Single(x => x.Name == "name").Value);
         Assert.False(RouteParser.TryMatch("files/{name}", "files/a/b")); // a real slash is another segment
     }
 
@@ -206,11 +206,11 @@ public class RouteParserTests
         var args = RouteableArgs.Create();
 
         Assert.True(RouteParser.TryMatch("cities/{name}", "cities/%C3%89vry", args));
-        Assert.Equal("Évry", args.ViewModelParameters.Single(x => x.name == "name").value);
+        Assert.Equal("Évry", args.ViewModelParameters.Single(x => x.Name == "name").Value);
 
         args = RouteableArgs.Create();
         Assert.True(RouteParser.TryMatch("cities/{name}", "cities/100%zz", args)); // not an escape: kept as it is
-        Assert.Equal("100%zz", args.ViewModelParameters.Single(x => x.name == "name").value);
+        Assert.Equal("100%zz", args.ViewModelParameters.Single(x => x.Name == "name").Value);
     }
 
     [Theory]
@@ -373,11 +373,11 @@ public class RouteParserTests
 
         var sales = RouteableArgs.Create();
         Assert.True(RouteParser.TryMatch("c/{who:" + typeof(global::HomonymSales.Customer).FullName + "}", "c/" + Uri.EscapeDataString("{\"Name\":\"a\"}"), sales));
-        Assert.IsType<global::HomonymSales.Customer>(sales.ViewModelParameters.Single().value);
+        Assert.IsType<global::HomonymSales.Customer>(sales.ViewModelParameters.Single().Value);
 
         var support = RouteableArgs.Create();
         Assert.True(RouteParser.TryMatch("c/{who:" + typeof(global::HomonymSupport.Customer).FullName + "}", "c/" + Uri.EscapeDataString("{\"Name\":\"a\"}"), support));
-        Assert.IsType<global::HomonymSupport.Customer>(support.ViewModelParameters.Single().value);
+        Assert.IsType<global::HomonymSupport.Customer>(support.ViewModelParameters.Single().Value);
     }
 
     [Fact]
@@ -404,11 +404,11 @@ public class RouteParserTests
 
             var plain = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("p/{who:Patron}", json, plain)); // its only name: it was lost to the homonym
-            Assert.IsType<global::Patron>(plain.ViewModelParameters.Single().value);
+            Assert.IsType<global::Patron>(plain.ViewModelParameters.Single().Value);
 
             var sales = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("p/{who:HomonymSales.Patron}", json, sales));
-            Assert.IsType<global::HomonymSales.Patron>(sales.ViewModelParameters.Single().value);
+            Assert.IsType<global::HomonymSales.Patron>(sales.ViewModelParameters.Single().Value);
         }
         finally
         {
@@ -430,11 +430,11 @@ public class RouteParserTests
 
             var plain = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("l/{who:Lone}", json, plain));
-            Assert.IsType<global::Lone>(plain.ViewModelParameters.Single().value);
+            Assert.IsType<global::Lone>(plain.ViewModelParameters.Single().Value);
 
             var first = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("l/{who:HomonymFirst.Lone}", json, first));
-            Assert.IsType<global::HomonymFirst.Lone>(first.ViewModelParameters.Single().value);
+            Assert.IsType<global::HomonymFirst.Lone>(first.ViewModelParameters.Single().Value);
         }
         finally
         {
@@ -455,16 +455,16 @@ public class RouteParserTests
 
             var guid = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("g/{x:guid}", "g/" + id, guid));
-            Assert.Equal(id, guid.ViewModelParameters.Single().value);
+            Assert.Equal(id, guid.ViewModelParameters.Single().Value);
 
             var text = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("s/{x:string}", "s/plain", text));
-            Assert.Equal("plain", text.ViewModelParameters.Single().value);
+            Assert.Equal("plain", text.ViewModelParameters.Single().Value);
 
             // The type itself is still reached by its full name.
             var typed = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("g/{x:HomonymShadow.Guid}", "g/" + Uri.EscapeDataString("{\"Name\":\"a\"}"), typed));
-            Assert.IsType<global::HomonymShadow.Guid>(typed.ViewModelParameters.Single().value);
+            Assert.IsType<global::HomonymShadow.Guid>(typed.ViewModelParameters.Single().Value);
         }
         finally
         {
@@ -511,7 +511,7 @@ public class RouteParserTests
 
             var guid = RouteableArgs.Create();
             Assert.True(RouteParser.TryMatch("g/{x:guid}", "g/" + id, guid));
-            Assert.Equal(id, guid.ViewModelParameters.Single().value);
+            Assert.Equal(id, guid.ViewModelParameters.Single().Value);
         }
         finally
         {
@@ -714,7 +714,7 @@ public class RouteParserTests
 
         Assert.True(RouteParser.TryMatch("x/{n:double}", "x/-0", args));
 
-        var value = Assert.IsType<double>(Assert.Single(args.ViewModelParameters, e => e.name == "n").value);
+        var value = Assert.IsType<double>(Assert.Single(args.ViewModelParameters, e => e.Name == "n").Value);
         Assert.False(double.IsNegative(value));
     }
 

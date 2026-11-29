@@ -30,7 +30,7 @@ public interface IRouter
     /// <summary>Whether <see cref="GoBackAsync"/> has an entry to go back to.</summary>
     bool CanGoBack { get; }
 
-    /// <summary>Whether <see cref="ForwardAsync"/> has an entry to go forward to.</summary>
+    /// <summary>Whether <see cref="GoForwardAsync"/> has an entry to go forward to.</summary>
     bool CanGoForward { get; }
 
     /// <summary>The view model of the current entry. Use <c>GetCurrentViewModel&lt;T&gt;()</c> for a typed one.</summary>
@@ -40,13 +40,13 @@ public interface IRouter
     object? CurrentView { get; }
 
     /// <summary>
-    /// Moves the cursor back one entry and keeps the entry it left, so <see cref="ForwardAsync"/> returns to it
+    /// Moves the cursor back one entry and keeps the entry it left, so <see cref="GoForwardAsync"/> returns to it
     /// (browser-style history). To leave a page for good, such as a detail opened from a list, use <see cref="PopAsync"/>.
     /// </summary>
     Task<RouteableResult> GoBackAsync(CancellationToken cancellationToken = default);
 
     /// <summary>Moves the cursor forward one entry. Only entries left with <see cref="GoBackAsync"/> can be reached.</summary>
-    Task<RouteableResult> ForwardAsync(CancellationToken cancellationToken = default);
+    Task<RouteableResult> GoForwardAsync(CancellationToken cancellationToken = default);
 
     /// <summary>Go to the first entry the history keeps and discard every entry after it. With a limit (<c>LimitHistory</c>, or the 50 of a scoped router) the entries older than the limit are gone: that is the oldest one kept, not necessarily the page the application started on.</summary>
     Task<RouteableResult> GoBackToRootAsync(CancellationToken cancellationToken = default);
@@ -95,17 +95,17 @@ public interface IRouter
     /// <summary>
     /// Goes to a registered route by its address, as a browser would: <c>GoToAsync("/orders/42")</c>. The route is looked up in
     /// the routes registered with an explicit route (<c>RouteableTable</c>) and in the main routeables; its parameters
-    /// (<c>{id:int}</c>, query) are read from <paramref name="url"/>. The leading <c>/</c> is optional. Fails (without throwing) when no route matches.
+    /// (<c>{id:int}</c>, query) are read from <paramref name="route"/>. The leading <c>/</c> is optional. Fails (without throwing) when no route matches.
     /// Two qualifiers are not routes: <c>"-"</c> goes back one page (<see cref="GoBackAsync"/>), and <c>"-/orders"</c> goes back, then to <c>/orders</c>.
     /// </summary>
-    /// <param name="url">The address to go to.</param>
+    /// <param name="route">The address to go to.</param>
     /// <param name="args">The arguments of the route change, or <see langword="null"/> for none.</param>
     /// <param name="template">
     /// The registered route to go to, when the address alone does not tell it (<c>"/orders/{id:int}"</c>); found from the
     /// address when omitted. A template that is not registered is used as it is.
     /// </param>
     /// <param name="cancellationToken">A token to observe for cancellation.</param>
-    Task<RouteableResult> GoToAsync(string url, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default);
+    Task<RouteableResult> GoToAsync(string route, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Goes to a view and a view model you built yourself, adding them to the history. The router does not create anything:

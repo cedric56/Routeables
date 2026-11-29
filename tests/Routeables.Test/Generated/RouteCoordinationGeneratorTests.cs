@@ -1106,7 +1106,7 @@ public class RouteCoordinationGeneratorTests
 
         return references.Concat([
             MetadataReference.CreateFromFile(typeof(RouteableAttribute).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(Routeables.Routing.Extensions).Assembly.Location),
+            MetadataReference.CreateFromFile(typeof(Routeables.Routing.RoutingExtensions).Assembly.Location),
             MetadataReference.CreateFromFile(typeof(IServiceCollection).Assembly.Location),
             // BuildServiceProvider() is in this assembly, not in the one of IServiceCollection: the assemblies the test process has
             // loaded so far are not enough, it depends on which tests ran before.

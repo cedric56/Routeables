@@ -12,8 +12,8 @@ public class TypedInitializationTests
         var args = TypedInitialization.CreateArgs(42);
 
         var carrier = Assert.Single(args.Values);
-        Assert.Equal(TypedInitialization.Key, carrier.name);
-        Assert.IsType<RouteableTypedInitializer<int>>(carrier.value);
+        Assert.Equal(TypedInitialization.Key, carrier.Name);
+        Assert.IsType<RouteableTypedInitializer<int>>(carrier.Value);
         Assert.Empty(args.ViewModelParameters);
         Assert.Empty(args.ViewParameters);
     }

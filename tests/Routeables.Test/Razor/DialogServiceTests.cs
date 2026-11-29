@@ -62,9 +62,9 @@ public class DialogServiceTests
         var dismissed = dialogs.ShowYesNoCancelAsync("Continue?");
         service.Complete(service.Current!.DismissResult);
 
-        Assert.Equal(0, await yes);
-        Assert.Equal(1, await no);
-        Assert.Equal(2, await dismissed);
+        Assert.Equal(RouteableDialogAnswer.Yes, await yes);
+        Assert.Equal(RouteableDialogAnswer.No, await no);
+        Assert.Equal(RouteableDialogAnswer.Cancel, await dismissed);
     }
 
     [Fact]
@@ -81,9 +81,9 @@ public class DialogServiceTests
         var dismissed = dialogs.ShowYesNoAbortAsync("m");
         service.Complete(service.Current!.DismissResult);
 
-        Assert.Equal(0, await yes);
-        Assert.Equal(1, await no);
-        Assert.Equal(2, await dismissed);
+        Assert.Equal(RouteableDialogAnswer.Yes, await yes);
+        Assert.Equal(RouteableDialogAnswer.No, await no);
+        Assert.Equal(RouteableDialogAnswer.Cancel, await dismissed);
     }
 
     [Fact]

@@ -28,13 +28,13 @@ public static class RouteableArgsExtensions
     private static object? Named(IRouteableArgs args, string name)
     {
         // The name as written first, else ignoring case (a query is read ignoring case: "?Ref=mail" is the value "ref").
-        var matches = args.Values.Where(e => e.name == name).ToList();
+        var matches = args.Values.Where(e => e.Name == name).ToList();
         if (matches.Count == 0)
-            matches = args.Values.Where(e => string.Equals(e.name, name, StringComparison.OrdinalIgnoreCase)).ToList();
+            matches = args.Values.Where(e => string.Equals(e.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();
         if (matches.Count > 1)
             throw new InvalidOperationException($"{matches.Count} values are named \"{name}\"; a name must be used once.");
 
-        return matches.Count == 0 ? null : matches[0].value;
+        return matches.Count == 0 ? null : matches[0].Value;
     }
 
     /// <summary>
@@ -66,7 +66,7 @@ public static class RouteableArgsExtensions
     {
         ArgumentNullException.ThrowIfNull(args);
 
-        var matches = args.Values.Select(e => e.value).OfType<T>().ToList();
+        var matches = args.Values.Select(e => e.Value).OfType<T>().ToList();
         return matches.Count switch
         {
             0 => default,

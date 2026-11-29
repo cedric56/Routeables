@@ -13,15 +13,15 @@ namespace Routeables.Abstraction.Routing;
 public static class RouterResultExtensions
 {
     /// <summary>
-    /// Goes to <paramref name="url"/> (see <see cref="IRouter.GoToAsync"/>) and completes when that page is left for good
+    /// Goes to <paramref name="route"/> (see <see cref="IRouter.GoToAsync"/>) and completes when that page is left for good
     /// (<see cref="IRouter.PopAsync"/>, <see cref="IRouter.GoBackAsync"/>, the history cleared), not when it opens another page on top
     /// of itself. The value comes from the page's <see cref="IRouteableReturnsResult{TResult}"/>.
     /// </summary>
     public static Task<RouteableResult<TResult>> GoToForResultAsync<TResult>(
-        this IRouter router, string url, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default)
+        this IRouter router, string route, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(router);
-        return router.WaitForResultAsync<TResult>(() => router.GoToAsync(url, args, template, cancellationToken), cancellationToken);
+        return router.WaitForResultAsync<TResult>(() => router.GoToAsync(route, args, template, cancellationToken), cancellationToken);
     }
 
     private static async Task<RouteableResult<TResult>> WaitForResultAsync<TResult>(

@@ -125,9 +125,9 @@ public class RouterTests
         Assert.Same(vm1, router.CurrentViewModel);
         Assert.False(router.CanGoBack);
 
-        await router.ForwardAsync(cancellationToken: TestContext.Current.CancellationToken);
+        await router.GoForwardAsync(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Same(vm2, router.CurrentViewModel);
-        await router.ForwardAsync(cancellationToken: TestContext.Current.CancellationToken);
+        await router.GoForwardAsync(cancellationToken: TestContext.Current.CancellationToken);
         Assert.Same(vm3, router.CurrentViewModel);
         Assert.False(router.CanGoForward);
     }

@@ -107,5 +107,5 @@ public interface IRouteableArgs
 
     /// <summary>The key a view is cached under (the entry named <c>Constants.Key</c> of <see cref="ViewParameters"/>), or <see langword="null"/>.</summary>
     public object? GetKeyForContent() =>
-        ViewParameters.FirstOrDefault(v => v.name == Constants.Key)?.value;
+        ViewParameters.FirstOrDefault(v => v.Name == Constants.Key)?.Value;
 }

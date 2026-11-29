@@ -9,8 +9,8 @@ public interface IInitializeAsync
 {
     /// <summary>Initializes the target with the arguments of the route change.</summary>
     /// <param name="args">The route, the values and the parameters of the route change.</param>
-    /// <param name="ct">A token to observe for cancellation.</param>
-    Task InitializeAsync(IRouteableArgs args, CancellationToken ct = default);
+    /// <param name="cancellationToken">A token to observe for cancellation.</param>
+    Task InitializeAsync(IRouteableArgs args, CancellationToken cancellationToken = default);
 }
 
 /// <summary>
@@ -29,6 +29,6 @@ public interface IInitializeAsync<in TData>
     /// Initializes the view model (or view) with the data supplied by the route change call.
     /// </summary>
     /// <param name="data">The data passed to <c>GoToRouteAsync&lt;TViewModel, TData&gt;</c>.</param>
-    /// <param name="ct">A token to observe for cancellation.</param>
-    Task InitializeAsync(TData data, CancellationToken ct = default);
+    /// <param name="cancellationToken">A token to observe for cancellation.</param>
+    Task InitializeAsync(TData data, CancellationToken cancellationToken = default);
 }

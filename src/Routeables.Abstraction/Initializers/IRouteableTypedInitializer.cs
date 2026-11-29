@@ -13,13 +13,13 @@ internal interface IRouteableTypedInitializer
     bool Accepts(object target);
 
     /// <summary>Calls <c>IInitializeAsync&lt;TData&gt;.InitializeAsync</c> on <paramref name="target"/>.</summary>
-    Task InitializeAsync(object target, CancellationToken ct);
+    Task InitializeAsync(object target, CancellationToken cancellationToken);
 }
 
 internal sealed class RouteableTypedInitializer<TData>(TData data) : IRouteableTypedInitializer
 {
     public bool Accepts(object target) => target is IInitializeAsync<TData>;
 
-    public Task InitializeAsync(object target, CancellationToken ct) =>
-        ((IInitializeAsync<TData>)target).InitializeAsync(data, ct);
+    public Task InitializeAsync(object target, CancellationToken cancellationToken) =>
+        ((IInitializeAsync<TData>)target).InitializeAsync(data, cancellationToken);
 }

@@ -42,63 +42,64 @@ public interface IRouteableDialogService
     /// with a single acknowledgement button.
     /// </summary>
     /// <param name="ex">The exception to display.</param>
-    /// <param name="title">The dialog title. Defaults to "Error".</param>
-    Task ShowErrorAsync(Exception ex, string title = "Error");
+    /// <param name="title">The dialog title; <see langword="null"/> for the word <c>Error</c>, as <see cref="Routeables.Abstraction.RouteableTexts.Button"/> writes it.</param>
+    Task ShowErrorAsync(Exception ex, string? title = null);
 
     /// <summary>
     /// Shows an informational dialog with a single "OK" button.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title.</param>
-    Task ShowOkAsync(string message, string title = "Title");
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    Task ShowOkAsync(string message, string? title = null);
 
     /// <summary>
     /// Shows a confirmation dialog with "Yes" and "No" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns><see langword="true"/> if "Yes" was chosen; otherwise <see langword="false"/>.</returns>
-    Task<bool> ShowYesNoAsync(string message, string title = "Title");
+    Task<bool> ShowYesNoAsync(string message, string? title = null);
 
     /// <summary>
     /// Shows a confirmation dialog with "OK" and "Cancel" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns><see langword="true"/> if "OK" was chosen; otherwise <see langword="false"/>.</returns>
-    Task<bool> ShowOkCancelAsync(string message, string title = "Title");
+    Task<bool> ShowOkCancelAsync(string message, string? title = null);
 
     /// <summary>
     /// Shows a confirmation dialog with "OK" and "Abort" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns><see langword="true"/> if "OK" was chosen; otherwise <see langword="false"/>.</returns>
-    Task<bool> ShowOkAbortAsync(string message, string title = "Title");
+    Task<bool> ShowOkAbortAsync(string message, string? title = null);
 
     /// <summary>
     /// Shows a confirmation dialog with "Yes", "No", and "Cancel" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title.</param>
-    /// <returns>
-    /// The index of the button chosen. The exact Yes/No/Cancel-to-index
-    /// mapping is defined by the platform implementation of this interface —
-    /// check the concrete adapter (e.g. the Avalonia/MAUI implementation)
-    /// for the authoritative mapping before relying on specific values here.
-    /// </returns>
-    Task<int> ShowYesNoCancelAsync(string message, string title = "Title");
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <returns>The button chosen; <see cref="RouteableDialogAnswer.Cancel"/> for Cancel and for a dialog closed without a button.</returns>
+    Task<RouteableDialogAnswer> ShowYesNoCancelAsync(string message, string? title = null);
 
     /// <summary>
     /// Shows a confirmation dialog with "Yes", "No", and "Abort" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title.</param>
-    /// <returns>
-    /// The index of the button chosen. The exact Yes/No/Abort-to-index
-    /// mapping is defined by the platform implementation of this interface —
-    /// check the concrete adapter (e.g. the Avalonia/MAUI implementation)
-    /// for the authoritative mapping before relying on specific values here.
-    /// </returns>
-    Task<int> ShowYesNoAbortAsync(string message, string title = "Title");
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <returns>The button chosen; <see cref="RouteableDialogAnswer.Cancel"/> for Abort and for a dialog closed without a button.</returns>
+    Task<RouteableDialogAnswer> ShowYesNoAbortAsync(string message, string? title = null);
+}
+
+/// <summary>The answer to a dialog of three buttons (<see cref="IRouteableDialogService.ShowYesNoCancelAsync"/>, <see cref="IRouteableDialogService.ShowYesNoAbortAsync"/>).</summary>
+public enum RouteableDialogAnswer
+{
+    /// <summary>Yes, the first button.</summary>
+    Yes = 0,
+    /// <summary>No, the second button.</summary>
+    No = 1,
+    /// <summary>Cancel or Abort, the third button, and a dialog closed without a button.</summary>
+    Cancel = 2
 }

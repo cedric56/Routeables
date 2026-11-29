@@ -128,7 +128,7 @@ internal sealed class BrowserSystemNotifications(IJSRuntime js, AppNotificationO
         lock (_gate) _active[notification.Id] = notification;
 
         // The actions as flat triplets (caption, tag, icon): only strings cross the interop.
-        var actions = notification.Actions?.SelectMany(a => new[] { a.caption, a.tag, a.Icon ?? string.Empty }).ToArray() ?? [];
+        var actions = notification.Actions?.SelectMany(a => new[] { a.Caption, a.Tag, a.Icon ?? string.Empty }).ToArray() ?? [];
         try
         {
             await module.InvokeVoidAsync("show", notification.Id, notification.Title, notification.Message,

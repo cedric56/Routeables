@@ -4,10 +4,10 @@ namespace Routeables.Regions;
 /// <param name="Kind">What to do.</param>
 /// <param name="Depth">For <see cref="PageStackStepKind.PopTo"/>: how many pages stay.</param>
 /// <param name="Entry">For <see cref="PageStackStepKind.Push"/> and <see cref="PageStackStepKind.Replace"/>: the entry to show.</param>
-public readonly record struct PageStackStep(PageStackStepKind Kind, int Depth = 0, object? Entry = null);
+internal readonly record struct PageStackStep(PageStackStepKind Kind, int Depth = 0, object? Entry = null);
 
 /// <summary>The kinds of <see cref="PageStackStep"/>.</summary>
-public enum PageStackStepKind
+internal enum PageStackStepKind
 {
     /// <summary>Removes the pages above the first <see cref="PageStackStep.Depth"/> ones.</summary>
     PopTo,
@@ -24,7 +24,7 @@ public enum PageStackStepKind
 /// asks for: the entries from the first to the current one. The history is the truth: whatever the control did on its own is undone.
 /// No UI here; the platform runs the steps one after the other, waiting for each transition to end.
 /// </summary>
-public static class PageStackPlanner
+internal static class PageStackPlanner
 {
     /// <summary>Plans the steps from <paramref name="actual"/> to <paramref name="wanted"/>.</summary>
     /// <param name="actual">What the control holds now, bottom first; compared by reference.</param>

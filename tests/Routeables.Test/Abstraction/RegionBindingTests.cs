@@ -79,7 +79,7 @@ public class RegionBindingTests
         Assert.NotSame(cats, shown[^1]);
         await router.GoBackAsync(TestContext.Current.CancellationToken);
         Assert.Same(cats, shown[^1]);
-        await router.ForwardAsync(TestContext.Current.CancellationToken);
+        await router.GoForwardAsync(TestContext.Current.CancellationToken);
         Assert.IsType<RegionView<RegionDogsViewModel>>(shown[^1]);
 
         var before = shown.Count;

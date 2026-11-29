@@ -13,19 +13,19 @@ internal partial class Router
     private async Task ShowLeftAgainAsync(object? left)
     {
         if (ReferenceEquals(history.PeekForward(), left))
-            await ForwardAsync(CancellationToken.None);
+            await GoForwardAsync(CancellationToken.None);
     }
 
     /// <inheritdoc />
     public async Task<RouteableResult> GoToAsync(
-        string url, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default)
+        string route, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(url);
+        ArgumentException.ThrowIfNullOrWhiteSpace(route);
 
         // Qualifiers: "-" goes back one page; "-/orders" goes back, then to /orders (the new page replaces the one being left). If /orders does
         // not open, the page that was left is shown again.
         // Checked first because they are not routes, so a back button (RouteableLink Route="-") needs no code.
-        var trimmed = url.Trim();
+        var trimmed = route.Trim();
         if (trimmed == "-")
             return await GoBackAsync(cancellationToken);
         if (trimmed.StartsWith("-/", StringComparison.Ordinal) && trimmed.Length > 2)
@@ -51,33 +51,33 @@ internal partial class Router
             return forward;
         }
 
-        url = trimmed; // the address the qualifier was read from, without the spaces around it
+        route = trimmed; // the address the qualifier was read from, without the spaces around it
 
         // A route registered with an explicit template (RegisterRoute(route: "/orders/{id:int}"), [Routeable]): the template reads the parameters
         // from the address. When a template is given, the route is the registered one with that template.
         var entries = provider.GetService<RouteableTable>()?.Entries ?? [];
         var found = template is null
-            ? RouteParser.BestMatch(entries, url) // several templates may match: take the most specific
+            ? RouteParser.BestMatch(entries, route) // several templates may match: take the most specific
             : entries.FirstOrDefault(e => string.Equals(RouteAddress.Absolute(e.Template), RouteAddress.Absolute(template), StringComparison.OrdinalIgnoreCase)); // "about" and "/about" are the same template, as in the table
         if (found.Template is not null)
         {
             // Every spelling of a typed value is one page: the history and the browser keep the text Build writes ("/x/True" is "/x/true").
-            url = RouteParser.Canonical(found.Template, url);
+            route = RouteParser.Canonical(found.Template, route);
             var keys = found.ViewModelType is null
                 ? (viewKey: found.Template, viewModelKey: found.Template)
                 : RouteableKeys.GetKeys(found.ViewModelType, found.Template);
             // GoToRouteAsync works on a copy of the arguments (a new instance when there are none), which the parsed route values are read into.
-            return await GoToRouteAsync(url, found.Template, keys.viewKey, keys.viewModelKey, args, null, null, cancellationToken);
+            return await GoToRouteAsync(route, found.Template, keys.viewKey, keys.viewModelKey, args, null, null, cancellationToken);
         }
 
         // An unregistered template is the route itself: the view and the view model are found under it.
         if (template is not null)
-            return await GoToRouteAsync(url, template, template, template, args, null, null, cancellationToken);
+            return await GoToRouteAsync(route, template, template, template, args, null, null, cancellationToken);
 
-        if (provider.GetService<IRouteableMenuViewModel>()?.Entries.FirstOrDefault(r => RouteAddress.SamePath(r.Route, url)) is { } item)
+        if (provider.GetService<IRouteableMenuViewModel>()?.Entries.FirstOrDefault(r => RouteAddress.SamePath(r.Route, route)) is { } item)
         {
             // The entry has no template to read the address with, but nothing the caller gave is lost: its args and the address's query are kept.
-            var query = RouteParser.QueryOf(url);
+            var query = RouteParser.QueryOf(route);
             if (args is null && query.Count == 0)
                 return await GoToEntryAsync(item, cancellationToken, []);
 
@@ -94,7 +94,7 @@ internal partial class Router
                     RouteParser.SetValue(supplied.Values, value); // a caller's value replaces the entry's value of the same name
             }
             // The requested address is the route of this navigation (history, browser URL), query included; matching it adds the query values.
-            return await GoToEntryAsync(item, cancellationToken, [], supplied, url);
+            return await GoToEntryAsync(item, cancellationToken, [], supplied, route);
         }
 
         // Nothing registered at all is a common first mistake: say where to look.
@@ -102,11 +102,11 @@ internal partial class Router
             ? string.Empty
             : " No route is registered at all: check that the projects with the [Routeable] view models and the views reference the Routeables package (it carries the source generator). An executable registers its generated routes by itself; a library, or a project built with RouteablesAutoRegister=false, needs its AddGeneratedRoutes() called.";
         // Show the not-found page (UseNotFoundRoute) for addresses nobody serves, unless the missing address is that page itself.
-        if (provider.GetService<RouteableNotFound>() is { } notFound && !RouteAddress.SamePath(notFound.Route, url))
+        if (provider.GetService<RouteableNotFound>() is { } notFound && !RouteAddress.SamePath(notFound.Route, route))
         {
             // Work on a copy: the caller's args must not collect a notFoundUrl for every missing address.
             var shown = Snapshot(args);
-            RouteParser.SetValue(shown.Values, new RouteableArgument(url, RouteableNotFound.UrlValue));
+            RouteParser.SetValue(shown.Values, new RouteableArgument(route, RouteableNotFound.UrlValue));
             return await GoToAsync(notFound.Route, shown, null, cancellationToken);
         }
 
@@ -118,7 +118,7 @@ internal partial class Router
         if (entries.Select(e => (e.Template, Flaw: RouteParser.FlawOf(e.Template))).FirstOrDefault(e => e.Flaw is not null) is { Flaw: { } flaw } broken)
             hint += $" The registered template '{broken.Template}' can never match: {flaw}.";
 
-        return RouteableResult.Fail(new InvalidOperationException($"No route matches '{url}'. Register it with an explicit route, for instance RegisterRoute<TView, TViewModel>(route: \"/orders/{{id:int}}\")." + hint));
+        return RouteableResult.Fail(new InvalidOperationException($"No route matches '{route}'. Register it with an explicit route, for instance RegisterRoute<TView, TViewModel>(route: \"/orders/{{id:int}}\")." + hint));
     }
 
     // How a route is named in telemetry: by its template, never by its address (addresses hold identifiers, and one series per address is

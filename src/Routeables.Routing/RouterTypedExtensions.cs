@@ -18,7 +18,7 @@ internal static class TypedInitialization
 
     /// <summary>Finds the typed initializer carried by <paramref name="args"/>, if any.</summary>
     internal static IRouteableTypedInitializer? Find(IRouteableArgs args) =>
-        args.Values.Select(e => e.value).OfType<IRouteableTypedInitializer>().FirstOrDefault();
+        args.Values.Select(e => e.Value).OfType<IRouteableTypedInitializer>().FirstOrDefault();
 }
 
 /// <summary>

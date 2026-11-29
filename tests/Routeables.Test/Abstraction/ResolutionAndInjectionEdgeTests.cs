@@ -58,7 +58,7 @@ public class ResolutionAndInjectionEdgeTests
         IList<RouteableArgument> args =
         [
             new RouteableArgument(null),
-            new RouteableArgument("named", "n", attribute: true),
+            new RouteableArgument("named", "n", Attribute: true),
             new RouteableArgument(5),
             new RouteableArgument("six"),
         ];

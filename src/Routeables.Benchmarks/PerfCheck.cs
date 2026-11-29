@@ -104,7 +104,7 @@ internal static class PerfCheck
         {
             if (router.History.Count < 2) { Bench.Ok(await router.GoToAsync("/a")); Bench.Ok(await router.GoToAsync("/b")); }
             Bench.Ok(await router.GoBackAsync());
-            Bench.Ok(await router.ForwardAsync());
+            Bench.Ok(await router.GoForwardAsync());
         });
         return result;
     }

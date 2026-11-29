@@ -115,7 +115,7 @@ public class RouteIndexTests
 
         Assert.True(RouteParser.TryMatch("users/{id:int}", "users/12?from=a", args));
 
-        Assert.Equal(12, args.ViewModelParameters.Single(x => x.name == "id").value);
-        Assert.Contains(args.Values, x => x.name == "from");
+        Assert.Equal(12, args.ViewModelParameters.Single(x => x.Name == "id").Value);
+        Assert.Contains(args.Values, x => x.Name == "from");
     }
 }

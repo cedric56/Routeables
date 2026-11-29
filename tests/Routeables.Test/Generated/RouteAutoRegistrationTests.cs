@@ -62,7 +62,7 @@ public class RouteAutoRegistrationTests
         .Select(a => (MetadataReference)MetadataReference.CreateFromFile(a.Location))
         .Concat([
             MetadataReference.CreateFromFile(typeof(RouteableAttribute).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(Routeables.Routing.Extensions).Assembly.Location),
+            MetadataReference.CreateFromFile(typeof(Routeables.Routing.RoutingExtensions).Assembly.Location),
             MetadataReference.CreateFromFile(typeof(IServiceCollection).Assembly.Location),
             MetadataReference.CreateFromFile(typeof(ServiceCollectionContainerBuilderExtensions).Assembly.Location),
         ])

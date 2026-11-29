@@ -136,7 +136,7 @@ public class RouterLifecycleScenarioTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => router.GoAsync(broken.View, broken.ViewModel, null, Ct));
 
         var back = await router.GoBackAsync(Ct).WaitAsync(Timeout, Ct);
-        var forward = await router.ForwardAsync(Ct).WaitAsync(Timeout, Ct);
+        var forward = await router.GoForwardAsync(Ct).WaitAsync(Timeout, Ct);
 
         Assert.True(back.Success);
         Assert.True(forward.Success);
@@ -262,7 +262,7 @@ public class RouterLifecycleScenarioTests
             pages.Add(page);
             work.Add(Task.Run(() => router.GoAsync(new TestView(), page, null, Ct), Ct));
             work.Add(Task.Run(() => router.GoBackAsync(Ct), Ct));
-            work.Add(Task.Run(() => router.ForwardAsync(Ct), Ct));
+            work.Add(Task.Run(() => router.GoForwardAsync(Ct), Ct));
         }
 
         await Task.WhenAll(work).WaitAsync(TimeSpan.FromSeconds(20), Ct);

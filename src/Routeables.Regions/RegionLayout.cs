@@ -114,7 +114,7 @@ public abstract class RegionLayout : IDisposable
     /// <summary>Goes forward in the primary region; the others follow it.</summary>
     public async Task<RouteableResult> ForwardAsync(CancellationToken cancellationToken = default)
     {
-        var result = await PrimaryRouter.ForwardAsync(cancellationToken);
+        var result = await PrimaryRouter.GoForwardAsync(cancellationToken);
         await SettledAsync();
         return result;
     }

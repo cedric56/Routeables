@@ -9,7 +9,7 @@ public class RoutingRegistrationTests
     [Fact]
     public void RegisterRouting_rejects_null_services()
     {
-        Assert.Throws<ArgumentNullException>(() => Routeables.Routing.Extensions.RegisterRouting(null!));
+        Assert.Throws<ArgumentNullException>(() => Routeables.Routing.RoutingExtensions.RegisterRouting(null!));
     }
 
     [Fact]
@@ -42,7 +42,7 @@ public class RoutingRegistrationTests
     {
         var services = new ServiceCollection();
 
-        Assert.Throws<ArgumentNullException>(() => Routeables.Routing.Extensions.AddRegion(null!, "main"));
+        Assert.Throws<ArgumentNullException>(() => Routeables.Routing.RoutingExtensions.AddRegion(null!, "main"));
         Assert.Throws<ArgumentException>(() => services.AddRegion(""));
         Assert.Throws<ArgumentException>(() => services.AddRegion("  "));
     }

@@ -16,7 +16,7 @@ With `@page`, the address chooses a component. With Routeables, a **view model**
 | Navigate from markup | `<a href>`, `NavLink` | The same: the address follows the route, so `<a href="/dogs/Rex">` and `NavLink` work |
 | Refuse to leave | `NavigationLock` in the component | `CanLeaveAsync` on the view model or the view |
 | Rule for a route | `AuthorizeRouteView` and `[Authorize]` | An `IRouteGuard`, written once for every route |
-| Back | The browser history | The router's own history (`GoBackAsync`, `ForwardAsync`, `PopAsync`) and the browser's Back button |
+| Back | The browser history | The router's own history (`GoBackAsync`, `GoForwardAsync`, `PopAsync`) and the browser's Back button |
 | Result of a navigation | none | `RouteableResult`: succeeded, cancelled (a guard or a page refused) or failed, with the exception |
 | Several independent zones | none | Regions: one router, one history and one lock per zone |
 
@@ -101,7 +101,7 @@ if (result.Cancelled) return;      // a guard or the current page refused
 if (!result.Success) throw new InvalidOperationException(result.Exception?.Message);
 ```
 
-The typed methods of the generator spare you the route string ([typed routing methods](typed-routes.md)). `IRouter` also has `GoBackAsync`, `ForwardAsync`, `PopAsync`, `GoBackToRootAsync`, `MoveToAsync` and `EraseHistoryAsync`; the difference between going back and popping is in [History](history.md).
+The typed methods of the generator spare you the route string ([typed routing methods](typed-routes.md)). `IRouter` also has `GoBackAsync`, `GoForwardAsync`, `PopAsync`, `GoBackToRootAsync`, `MoveToAsync` and `EraseHistoryAsync`; the difference between going back and popping is in [History](history.md).
 
 From markup, `<a href="/dogs/Rex">` works, and so does a `NavLink` in a layout of your own, because the address follows the route.
 

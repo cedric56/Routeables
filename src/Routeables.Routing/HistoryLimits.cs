@@ -1,6 +1,6 @@
 namespace Routeables.Routing;
 
-/// <summary>The history limits set with <see cref="Extensions.LimitHistory"/>, by region (<see langword="null"/>: the default router).</summary>
+/// <summary>The history limits set with <see cref="RoutingExtensions.LimitHistory"/>, by region (<see langword="null"/>: the default router).</summary>
 internal sealed class HistoryLimits
 {
     private readonly Dictionary<string, int> _byRegion = [];

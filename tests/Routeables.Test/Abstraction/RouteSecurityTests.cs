@@ -69,6 +69,6 @@ public class RouteSecurityTests
 
         await router.GoToAsync("/orders/5?utm_source=mail", cancellationToken: Ct);
 
-        Assert.Equal("mail", router.History.Current!.Args.Values.Single(v => v.name == "utm_source").value);
+        Assert.Equal("mail", router.History.Current!.Args.Values.Single(v => v.Name == "utm_source").Value);
     }
 }
