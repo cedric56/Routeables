@@ -70,8 +70,9 @@ unzip -p "$core" '*.nuspec' | grep "dependency id=\"Routeables.Abstraction\" ver
 }
 
 # A package depends on exactly the version of the other Routeables packages (Directory.Build.targets): they share internal members.
+# NuGet writes an exact version "[3.0.0]" or "[3.0.0, 3.0.0]".
 for nupkg in "$dir"/*.nupkg; do
-  loose=$(unzip -p "$nupkg" '*.nuspec' | grep -o 'dependency id="Routeables[^"]*" version="[^"]*"' | grep -v 'version="\[[^],]*\]"' || true)
+  loose=$(unzip -p "$nupkg" '*.nuspec' | grep -o 'dependency id="Routeables[^"]*" version="[^"]*"' | grep -v -e 'version="\[[^],]*\]"' -e 'version="\[\([^],]*\), *\1\]"' || true)
   if [ -n "$loose" ]; then
     echo "::error::$(basename "$nupkg") depends on a Routeables package without an exact version:"
     echo "$loose"
@@ -85,7 +86,8 @@ if [ -f "$nuspec" ]; then
   for project in Routing Core Regions Services Locking Segments; do
     csproj="src/Routeables.$project/Routeables.$project.csproj"
     # The references that reach the user of the package: not the ones kept private (analyzers, build tools).
-    grep -o '<PackageReference Include="[^"]*"[^>]*' "$csproj" | grep -v 'PrivateAssets="all"' | while read -r reference; do
+    # "|| true": a project with no package reference is not an error (pipefail would make it one, and the script would stop without a word).
+    { grep -o '<PackageReference Include="[^"]*"[^>]*' "$csproj" || true; } | { grep -v 'PrivateAssets="all"' || true; } | while read -r reference; do
       id=$(echo "$reference" | sed 's/.*Include="\([^"]*\)".*/\1/')
       version=$(echo "$reference" | grep -o 'Version\(Override\)\?="[^"]*"' | sed 's/.*="\([^"]*\)"/\1/' || true)
       [ -n "$version" ] || version=$(grep -o "<PackageVersion Include=\"$id\" Version=\"[^\"]*\"" Directory.Packages.props | sed 's/.*Version="\([^"]*\)"/\1/')
