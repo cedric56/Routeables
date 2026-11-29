@@ -29,7 +29,7 @@ A preview is built with `-p:VersionSuffix=preview.1` (`2.1.0-preview.1`): nothin
 1. Move the rules of `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md`, under `## Release x.y.z`.
 2. Rename `Unreleased` in the changelog to `x.y.z - date`.
 3. Set `VersionPrefix` and the `Routeables.*` versions in the `templates/*/content/*.csproj` files.
-4. Tag `vx.y.z`, then pack and push the packages.
+4. Pack and push the packages to nuget.org, then tag `vx.y.z` and push the tag: the workflow "Release" creates the GitHub release, with the section of the version in the changelog and a link to each package.
 5. Set `ApiBaselineVersion` in `Directory.Build.props` to the version that was just published: the next versions are compared with it.
 
 ## Checking the public API

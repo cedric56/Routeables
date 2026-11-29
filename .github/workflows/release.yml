@@ -1,0 +1,58 @@
+name: Release
+
+# Creates the GitHub release of a version: its notes are the section of that version in CHANGELOG.md, followed by a link to each NuGet package.
+# Runs when a tag vx.y.z is pushed (git tag v3.0.0 && git push origin v3.0.0), or by hand for a tag that already exists.
+# The packages themselves are pushed to nuget.org apart; to attach the .nupkg files to the release as well:
+#   gh release upload v3.0.0 artifacts/*.nupkg
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'An existing tag (v3.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Write the notes
+        run: |
+          version="${TAG#v}"
+          # The section of the version: from its heading to the next one of the same level.
+          awk -v v="$version" '
+            /^## / { if (found) exit; if (index($0, "## " v " ") == 1 || $0 == "## " v) { found = 1; next } }
+            found' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no section for $version"
+            exit 1
+          fi
+          {
+            echo
+            echo "## NuGet packages"
+            echo
+            for id in Routeables Routeables.Abstraction Routeables.Avalonia Routeables.Blazor Routeables.AspNetCore Routeables.Maui Routeables.Uno Routeables.WinUI3 Routeables.Wpf Routeables.Native Routeables.Templates; do
+              echo "- [$id $version](https://www.nuget.org/packages/$id/$version)"
+            done
+          } >> notes.md
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "Routeables ${TAG#v}" --notes-file notes.md
+          else
+            gh release create "$TAG" --title "Routeables ${TAG#v}" --notes-file notes.md --verify-tag
+          fi
