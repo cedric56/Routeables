@@ -214,7 +214,7 @@ public class RegionTests
     {
         foreach (var transition in RouteTransition.BuiltIn)
         {
-            var region = await LoadedRegionAsync(r => r.RouteTransition = transition.Name);
+            var region = await LoadedRegionAsync(r => r.Transition = transition.Name);
             try
             {
                 await TestHost.Services.GoToAsync("/a");
@@ -248,7 +248,7 @@ public class RegionTests
     [TestMethod]
     public async Task The_transition_of_the_navigation_wins_over_the_one_of_the_region()
     {
-        var region = await LoadedRegionAsync(r => r.RouteTransition = "Fade");
+        var region = await LoadedRegionAsync(r => r.Transition = "Fade");
         try
         {
             await TestHost.Services.GoToAsync("/a");
@@ -263,7 +263,7 @@ public class RegionTests
     [TestMethod]
     public async Task The_old_duration_of_the_region_plays_the_theme_transition()
     {
-        var region = await LoadedRegionAsync(r => r.RouteTransitionDuration = TimeSpan.FromMilliseconds(200));
+        var region = await LoadedRegionAsync(r => r.TransitionDuration = TimeSpan.FromMilliseconds(200));
         try
         {
             await TestHost.Services.GoToAsync("/a");
@@ -277,7 +277,7 @@ public class RegionTests
     [TestMethod]
     public async Task None_on_the_navigation_stops_the_transition_of_the_region()
     {
-        var region = await LoadedRegionAsync(r => r.RouteTransition = "Slide");
+        var region = await LoadedRegionAsync(r => r.Transition = "Slide");
         try
         {
             await TestHost.Services.GoToAsync("/a");
@@ -292,7 +292,7 @@ public class RegionTests
     [TestMethod]
     public async Task An_unknown_transition_name_shows_the_view_at_once_without_failing()
     {
-        var region = await LoadedRegionAsync(r => r.RouteTransition = "NobodyKnowsThisOne");
+        var region = await LoadedRegionAsync(r => r.Transition = "NobodyKnowsThisOne");
         try
         {
             await TestHost.Services.GoToAsync("/a");
@@ -306,7 +306,7 @@ public class RegionTests
     [TestMethod]
     public async Task Rapid_changes_leave_the_region_on_the_last_view()
     {
-        var region = await LoadedRegionAsync(r => r.RouteTransition = "Slide");
+        var region = await LoadedRegionAsync(r => r.Transition = "Slide");
         try
         {
             for (var i = 0; i < 8; i++)

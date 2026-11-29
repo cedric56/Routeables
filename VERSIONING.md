@@ -16,6 +16,15 @@ The public API is what is public in the `Routeables.*` packages, the code the ge
 
 All the packages have the same version, and each one depends on exactly that version of the others (`[3.0.0]`): the hosts use internal members of the core. Update every Routeables package of an application at once.
 
+## What else is part of the API
+
+A change to one of these breaks an application with no compiler error, so it follows the same rules as a public member:
+
+- the names of the properties of the controls and of the parameters of the components, which XAML and Razor files write;
+- the static files an application links to: `_content/Routeables.Blazor/theme.css`, and the service worker `routeables-notifications-worker.js` at the root of the site;
+- the routes of `RouteableMain` (`/` and `/{*path}`) and of `RouteableNotFoundPage` (`/not-found`);
+- the names of the `ROUT` diagnostics, which a project may silence or promote.
+
 ## Diagnostics
 
 A new `ROUT` rule appears as a warning or an info in a minor version and never as an error, except a rule for code that could not work anyway. A rule is promoted to an error only in a major version. The rules are listed in [Diagnostics](docs/guides/diagnostics.md) and in `AnalyzerReleases.Shipped.md`.
@@ -38,7 +47,7 @@ A preview is built with `-p:VersionSuffix=preview.1` (`2.1.0-preview.1`): nothin
 
 ## Checking the public API
 
-The CI packs `Routeables` and `Routeables.Abstraction` with `EnablePackageValidation` against `ApiBaselineVersion` (the job "API compatibility with the last release", which blocks). A removed or changed public type or member is reported in a minor or a patch version. Run the same check locally:
+The CI packs `Routeables`, `Routeables.Abstraction`, `Routeables.Native`, `Routeables.Blazor`, `Routeables.AspNetCore` and `Routeables.Avalonia` on Linux, and `Routeables.Wpf`, `Routeables.WinUI3`, `Routeables.Maui` and `Routeables.Uno` on Windows, with `EnablePackageValidation` against `ApiBaselineVersion` (the job "API compatibility with the last release", which blocks). A removed or changed public type or member is reported in a minor or a patch version. Run the same check locally:
 
 ```
 dotnet pack src/Routeables.Core/Routeables.Core.csproj -c Release -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=2.1.0

@@ -39,7 +39,7 @@ A layout inherits `RouteableMainLayoutBase`: it follows the current view, the lo
 
 For a route declared with an explicit address (`/customers/{id:int}`), the browser address and the router stay in step: a route change updates the address, a typed address or the browser's back button route the router, and a refused change puts the address back.
 
-Who decides the route: Routeables. The package ships `Main.razor`, whose two `@page` routes (`/` and `/{*path}`) only give the Blazor router a page for every address so that it never shows `NotFound`; it draws nothing, and the layout shows the current view of the Routeables router. Declare the routes of the application on its view models (`[Routeable("about")]`) or with `RegisterRoute`, not with `@page`: a page of your own with an `@page` is rendered by Blazor, outside the router, and neither its history nor its guards apply to it. A layout of your own can use `NavLink` with the route as `href`, since the address follows the route.
+Who decides the route: Routeables. The package ships `RouteableMain.razor`, whose two `@page` routes (`/` and `/{*path}`) only give the Blazor router a page for every address so that it never shows `NotFound`; it draws nothing, and the layout shows the current view of the Routeables router. Declare the routes of the application on its view models (`[Routeable("about")]`) or with `RegisterRoute`, not with `@page`: a page of your own with an `@page` is rendered by Blazor, outside the router, and neither its history nor its guards apply to it. A layout of your own can use `NavLink` with the route as `href`, since the address follows the route.
 
 ## Dialogs, modals and notifications
 
@@ -54,7 +54,7 @@ Everything is scoped. There is one `IRouteableDialogService` (message boxes, con
 
 - The hosts that draw the services: `RouteableDialogHost`, `RouteableContentDialogHost`, `RouteableTaskDialogHost`, `RouteableModalHost`, `RouteableNotificationHost`. The default `RouteableMainLayout` already contains them; a layout of your own inherits `RouteableMainLayoutBase` and adds them.
 - `RouteableModalFor<TView, TViewModel, TResult>`: shows a view in a modal and returns a typed result when its view model closes.
-- `NotFound`, the default page for an unknown address.
+- `RouteableNotFoundPage`, the default page for an unknown address.
 
 Contracts: [`Routeables.Services`](../Routeables.Services/README.md).
 

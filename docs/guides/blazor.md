@@ -28,14 +28,14 @@ Routeables does not replace `Router` in `Routes.razor`: the sample keeps it.
 @* samples/XAnimals.Razor/Components/Routes.razor *@
 <Router AppAssembly="typeof(AboutView).Assembly"
         AdditionalAssemblies="new[] { typeof(RouteableMainLayoutBase).Assembly }"
-        NotFoundPage="typeof(NotFound)">
+        NotFoundPage="typeof(RouteableNotFoundPage)">
     <Found Context="routeData">
         <RouteView RouteData="routeData" DefaultLayout="typeof(RouteableMainLayout)" />
     </Found>
 </Router>
 ```
 
-- `Routeables.Blazor` ships `Main.razor`, whose two `@page` routes (`/` and `/{*path}`) give the Blazor router a page for every address. It draws nothing.
+- `Routeables.Blazor` ships `RouteableMain.razor`, whose two `@page` routes (`/` and `/{*path}`) give the Blazor router a page for every address. It draws nothing.
 - What the user sees is drawn by the layout (`RouteableMainLayout`, or your own inheriting `RouteableMainLayoutBase`) from the **current view of the Routeables router**.
 - `RouteableUrlSync` keeps the address and the router in step: a route change updates the address (a push adds a browser history entry, the other moves replace it); a typed address, a link or the browser's Back and Forward route the router; if a guard or a page refuses, the address stays on the current page. The router is asked before the address changes (a location changing handler), so a refused Back of the browser is cancelled and the browser history keeps its entries. Each browser entry the router shows carries an identifier of its router entry in its history state, so the browser's Back and Forward are told apart even when the history holds the same address twice (`[X, Y, X]`); an entry without one (a reload, an entry made before this) is told by its address. With a limit on the history (`LimitHistory`, or the 50 of a scoped router on Blazor Server) the router keeps fewer entries than the browser does: going back past the oldest entry the router kept opens that address as a new page, since the router has nothing to go back to there (and the forward entries it had are cut off). Without a limit this cannot happen. One limit remains: `GoBackAsync` called from a view model replaces the address instead of going back in the browser history, so the browser's Back does not follow it.
 - `RouteableLink` (`Routeables.Blazor.Components`) is the anchor that goes to a route: `<RouteableLink Route="/dogs/12">Rex</RouteableLink>`. A plain click is routed by the router (guards, history); a click with Ctrl, Shift, Alt or Meta, a `target`, or a `download` is left to the browser. It renders a real `<a href>`, so it works before the circuit starts, and it adds the `active` class on the page that is shown.

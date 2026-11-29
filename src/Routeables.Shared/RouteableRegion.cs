@@ -187,14 +187,14 @@ public partial class RouteableRegion : ContentControl
         DependencyProperty.Register(nameof(Region), typeof(string), typeof(RouteableRegion),
             new PropertyMetadata(null, (d, _) => ((RouteableRegion)d).Reconnect()));
 
-    /// <summary>Identifies <see cref="RouteTransitionDuration"/>.</summary>
-    public static readonly DependencyProperty RouteTransitionDurationProperty =
-        DependencyProperty.Register(nameof(RouteTransitionDuration), typeof(TimeSpan), typeof(RouteableRegion),
+    /// <summary>Identifies <see cref="TransitionDuration"/>.</summary>
+    public static readonly DependencyProperty TransitionDurationProperty =
+        DependencyProperty.Register(nameof(TransitionDuration), typeof(TimeSpan), typeof(RouteableRegion),
             new PropertyMetadata(TimeSpan.Zero));
 
-    /// <summary>Identifies <see cref="RouteTransition"/>.</summary>
-    public static readonly DependencyProperty RouteTransitionProperty =
-        DependencyProperty.Register(nameof(RouteTransition), typeof(string), typeof(RouteableRegion), new PropertyMetadata(null));
+    /// <summary>Identifies <see cref="Transition"/>.</summary>
+    public static readonly DependencyProperty TransitionProperty =
+        DependencyProperty.Register(nameof(Transition), typeof(string), typeof(RouteableRegion), new PropertyMetadata(null));
 
     /// <summary>Creates the region.</summary>
     public RouteableRegion()
@@ -213,20 +213,26 @@ public partial class RouteableRegion : ContentControl
     /// Gets or sets whether the new view comes in with the theme transition of the platform: any value above zero turns it on, zero (the
     /// default) shows the view at once. The platform chooses the length of the animation.
     /// </summary>
-    public TimeSpan RouteTransitionDuration
+    public TimeSpan TransitionDuration
     {
-        get => (TimeSpan)GetValue(RouteTransitionDurationProperty);
-        set => SetValue(RouteTransitionDurationProperty, value);
+        get => (TimeSpan)GetValue(TransitionDurationProperty);
+        set => SetValue(TransitionDurationProperty, value);
     }
 
     /// <summary>
     /// The name of the transition that brings in each view of this region (<c>None</c>, <c>Fade</c>, <c>Slide</c>, <c>SlideUp</c> or a name
-    /// registered with <see cref="RouteTransitions.Register"/>); a navigation can choose its own. Empty plays none (or the fade of <see cref="RouteTransitionDuration"/>).
+    /// registered with <see cref="RouteTransitions.Register"/>); a navigation can choose its own. Empty plays none (or the fade of <see cref="TransitionDuration"/>).
     /// </summary>
-    public string? RouteTransition
+    // On iOS a control of Uno is a UIView, which has a static method of this name (UIView.Transition, an animation between two views): the
+    // property hides it on this class only, and the method is still called as UIView.Transition.
+#if __IOS__ || __MACCATALYST__ || __TVOS__
+    public new string? Transition
+#else
+    public string? Transition
+#endif
     {
-        get => (string?)GetValue(RouteTransitionProperty);
-        set => SetValue(RouteTransitionProperty, value);
+        get => (string?)GetValue(TransitionProperty);
+        set => SetValue(TransitionProperty, value);
     }
 #else
     /// <summary>
@@ -410,10 +416,10 @@ public partial class RouteableRegion : ContentControl
         if (view is DependencyObject shown && VisualTreeHelper.GetParent(shown) is { } holder && !IsAncestorOf(shown))
             throw RegionErrors.AlreadyDisplayed(view, holder, Region);
 
-        // The navigation's transition, else the region's, else the theme transition of RouteTransitionDuration. Set before the content changes,
+        // The navigation's transition, else the region's, else the theme transition of TransitionDuration. Set before the content changes,
         // which is what plays it.
         ContentTransitions = RouteTransitions.Create(
-            change.Resolve(string.IsNullOrWhiteSpace(RouteTransition) ? null : Routeables.Abstraction.Transitions.RouteTransition.Named(RouteTransition), RouteTransitionDuration), ActualWidth, ActualHeight);
+            change.Resolve(string.IsNullOrWhiteSpace(Transition) ? null : Routeables.Abstraction.Transitions.RouteTransition.Named(Transition), TransitionDuration), ActualWidth, ActualHeight);
         Content = view;
 #endif
     }

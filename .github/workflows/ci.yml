@@ -575,10 +575,57 @@ jobs:
             echo "::notice::$version is a major version above $baseline: the public API is not compared."
             exit 0
           fi
-          for project in Routeables.Abstraction Routeables.Core; do
+          for project in Routeables.Abstraction Routeables.Core Routeables.Native Routeables.Blazor Routeables.AspNetCore Routeables.Avalonia; do
             dotnet pack "src/$project/$project.csproj" -c Release -o artifacts \
               -p:EnablePackageValidation=true -p:PackageValidationBaselineVersion="$baseline"
           done
+
+  # The same comparison for the hosts that only Windows packs with all their targets (WPF, WinUI 3, MAUI, Uno). They are packed whatever the
+  # version, so a package that no longer packs is seen here and not on the day of a release; the comparison follows the rule of the job above.
+  api-compatibility-windows:
+    name: API compatibility with the last release (Windows hosts)
+    runs-on: windows-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install MAUI workload
+        run: dotnet workload install maui --skip-manifest-update
+
+      - name: Cache NuGet packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-api-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props') }}
+          restore-keys: nuget-${{ runner.os }}-api-
+
+      - name: Pack with the validation of the package
+        shell: bash
+        run: |
+          baseline=$(grep -o '<ApiBaselineVersion>[^<]*' Directory.Build.props | sed 's/<ApiBaselineVersion>//')
+          version=$(grep -o '<VersionPrefix>[^<]*' Directory.Build.props | sed 's/<VersionPrefix>//')
+          echo "Baseline: $baseline, version: $version"
+          validation="-p:EnablePackageValidation=true -p:PackageValidationBaselineVersion=$baseline"
+          if [ "${version%%.*}" -gt "${baseline%%.*}" ]; then
+            echo "::notice::$version is a major version above $baseline: the packages are packed, the public API is not compared."
+            validation=""
+          fi
+          for project in Routeables.Wpf Routeables.WinUI3 Routeables.Maui Routeables.Uno; do
+            dotnet pack "src/$project/$project.csproj" -c Release -o artifacts $validation
+          done
+
+      - name: Keep the packages
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages-windows-hosts
+          path: artifacts/*.nupkg
+          if-no-files-found: ignore
 
   android:
     name: Build Android (MAUI, Avalonia)

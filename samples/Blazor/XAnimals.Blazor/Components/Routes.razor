@@ -4,7 +4,7 @@
 
 <Router AppAssembly="typeof(AboutView).Assembly"
         AdditionalAssemblies="new[] { typeof(RouteableMainLayoutBase).Assembly }"
-        NotFoundPage="typeof(NotFound)">
+        NotFoundPage="typeof(RouteableNotFoundPage)">
     <Found Context="routeData">
         <RouteView RouteData="routeData" DefaultLayout="typeof(RouteableMainLayout)" />
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
