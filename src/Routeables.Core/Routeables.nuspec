@@ -21,7 +21,7 @@
       <group targetFramework="net10.0">
         <!-- Exactly this version: the assemblies of the two packages see each other's internals. -->
         <dependency id="Routeables.Abstraction" version="[$version$]" />
-        <dependency id="Microsoft.Extensions.DependencyInjection" version="10.0.13" />
+        <dependency id="Microsoft.Extensions.DependencyInjection" version="10.0.0" />
       </group>
     </dependencies>
   </metadata>

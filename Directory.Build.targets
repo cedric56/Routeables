@@ -29,6 +29,19 @@
     </PropertyGroup>
   </Target>
 
+  <!-- A package depends on exactly the version of the other Routeables packages it was built with: the hosts see the internal members of
+       the core (InternalsVisibleTo), so Routeables.Avalonia 3.0.0 with Routeables 3.0.1 could fail at run time on a member that changed.
+       NuGet writes a project reference as a minimum version ("3.0.0"); this makes it "[3.0.0]". check-packages.sh verifies the result. -->
+  <Target Name="RouteablesExactProjectVersions" BeforeTargets="GenerateNuspec">
+    <ItemGroup>
+      <_RouteablesExactReference Include="@(_ProjectReferencesWithVersions)">
+        <ProjectVersion>[%(_ProjectReferencesWithVersions.ProjectVersion)]</ProjectVersion>
+      </_RouteablesExactReference>
+      <_ProjectReferencesWithVersions Remove="@(_ProjectReferencesWithVersions)" />
+      <_ProjectReferencesWithVersions Include="@(_RouteablesExactReference)" />
+    </ItemGroup>
+  </Target>
+
   <!-- The icon of the package. -->
   <ItemGroup Condition="'$(IsPackable)' != 'false' And '$(PackageIcon)' != ''">
     <None Include="$(MSBuildThisFileDirectory)images/icon.png" Pack="true" PackagePath="" Visible="false" />

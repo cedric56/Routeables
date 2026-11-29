@@ -52,12 +52,12 @@ public static class RouterResultExtensions
             if (!IsLeft()) return;
 
             // Read now: the entries that left the history are disposed right after.
-            done.TrySetResult(Read<TResult>(entry, navigation ?? new RouteableResult { Success = true }));
+            done.TrySetResult(Read<TResult>(entry, navigation ?? RouteableResult.Ok()));
         }
 
         router.History.Changed += OnChanged;
         using var registration = cancellationToken.Register(() =>
-            done.TrySetResult(new RouteableResult<TResult> { OpenResult = navigation ?? new RouteableResult(), Cancelled = true }));
+            done.TrySetResult(new RouteableResult<TResult> { OpenResult = navigation ?? RouteableResult.Cancel(), Cancelled = true }));
         try
         {
             navigation = await navigate();

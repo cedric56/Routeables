@@ -27,7 +27,7 @@ public sealed class RouteableAttribute(string path, string? region = null,
     /// <summary>
     /// Gets the route change path associated with this routeable target.
     /// </summary>
-    public string? Path { get; } = path;
+    public string Path { get; } = path;
 
     /// <summary>
     /// Gets or sets the region identifier where this routeable target resides.

@@ -12,6 +12,10 @@ Routeables follows [Semantic Versioning 2.0.0](https://semver.org/). All the pac
 
 The public API is what is public in the `Routeables.*` packages, the code the generators write (`AddGeneratedRoutes`, `GoTo{Name}Async`, the `[Persist]` registration), the `ROUT` diagnostic ids and what they mean, and the format of the saved history and snapshots. What is `internal` is not (the repository's assemblies see each other through `InternalsVisibleTo`; a package must be updated with its siblings, which the dependencies already require).
 
+## The packages go together
+
+All the packages have the same version, and each one depends on exactly that version of the others (`[3.0.0]`): the hosts use internal members of the core. Update every Routeables package of an application at once.
+
 ## Diagnostics
 
 A new `ROUT` rule appears as a warning or an info in a minor version and never as an error, except a rule for code that could not work anyway. A rule is promoted to an error only in a major version. The rules are listed in [Diagnostics](docs/guides/diagnostics.md) and in `AnalyzerReleases.Shipped.md`.

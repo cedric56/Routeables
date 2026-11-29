@@ -69,4 +69,32 @@ unzip -p "$core" '*.nuspec' | grep "dependency id=\"Routeables.Abstraction\" ver
   status=1
 }
 
+# A package depends on exactly the version of the other Routeables packages (Directory.Build.targets): they share internal members.
+for nupkg in "$dir"/*.nupkg; do
+  loose=$(unzip -p "$nupkg" '*.nuspec' | grep -o 'dependency id="Routeables[^"]*" version="[^"]*"' | grep -v 'version="\[[^],]*\]"' || true)
+  if [ -n "$loose" ]; then
+    echo "::error::$(basename "$nupkg") depends on a Routeables package without an exact version:"
+    echo "$loose"
+    status=1
+  fi
+done
+
+# Routeables.nuspec is written by hand: its dependencies must be the packages its six projects reference, with the same versions.
+nuspec=src/Routeables.Core/Routeables.nuspec
+if [ -f "$nuspec" ]; then
+  for project in Routing Core Regions Services Locking Segments; do
+    csproj="src/Routeables.$project/Routeables.$project.csproj"
+    # The references that reach the user of the package: not the ones kept private (analyzers, build tools).
+    grep -o '<PackageReference Include="[^"]*"[^>]*' "$csproj" | grep -v 'PrivateAssets="all"' | while read -r reference; do
+      id=$(echo "$reference" | sed 's/.*Include="\([^"]*\)".*/\1/')
+      version=$(echo "$reference" | grep -o 'Version\(Override\)\?="[^"]*"' | sed 's/.*="\([^"]*\)"/\1/' || true)
+      [ -n "$version" ] || version=$(grep -o "<PackageVersion Include=\"$id\" Version=\"[^\"]*\"" Directory.Packages.props | sed 's/.*Version="\([^"]*\)"/\1/')
+      grep -q "dependency id=\"$id\" version=\"$version\"" "$nuspec" || {
+        echo "::error::$nuspec does not list $id $version, which $csproj references"
+        exit 1
+      }
+    done || status=1
+  done
+fi
+
 exit "$status"

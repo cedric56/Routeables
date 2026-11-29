@@ -50,7 +50,7 @@ public class DefaultMembersTests
         public Task<RouteableResult> MoveToAsync(int index, CancellationToken cancellationToken = default)
         {
             MovedTo.Add(index);
-            return Task.FromResult(new RouteableResult());
+            return Task.FromResult(RouteableResult.Ok());
         }
         public Task EraseHistoryAsync(CancellationToken cancellationToken = default) => throw new NotSupportedException();
         public Task<RouteableResult> GoToAsync(string url, IRouteableArgs? args = null, string? template = null, CancellationToken cancellationToken = default) => throw new NotSupportedException();
