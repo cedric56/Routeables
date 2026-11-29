@@ -42,21 +42,21 @@ public interface IRouteableDialogService
     /// with a single acknowledgement button.
     /// </summary>
     /// <param name="ex">The exception to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for the word <c>Error</c>, as <see cref="Routeables.Abstraction.RouteableTexts.Button"/> writes it.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for the word <c>Error</c>, as <see cref="Routeables.RouteableTexts.Button"/> writes it.</param>
     Task ShowErrorAsync(Exception ex, string? title = null);
 
     /// <summary>
     /// Shows an informational dialog with a single "OK" button.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.RouteableTexts.ApplicationTitle"/>.</param>
     Task ShowOkAsync(string message, string? title = null);
 
     /// <summary>
     /// Shows a confirmation dialog with "Yes" and "No" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns><see langword="true"/> if "Yes" was chosen; otherwise <see langword="false"/>.</returns>
     Task<bool> ShowYesNoAsync(string message, string? title = null);
 
@@ -64,7 +64,7 @@ public interface IRouteableDialogService
     /// Shows a confirmation dialog with "OK" and "Cancel" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns><see langword="true"/> if "OK" was chosen; otherwise <see langword="false"/>.</returns>
     Task<bool> ShowOkCancelAsync(string message, string? title = null);
 
@@ -72,7 +72,7 @@ public interface IRouteableDialogService
     /// Shows a confirmation dialog with "OK" and "Abort" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns><see langword="true"/> if "OK" was chosen; otherwise <see langword="false"/>.</returns>
     Task<bool> ShowOkAbortAsync(string message, string? title = null);
 
@@ -80,7 +80,7 @@ public interface IRouteableDialogService
     /// Shows a confirmation dialog with "Yes", "No", and "Cancel" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns>The button chosen; <see cref="RouteableDialogAnswer.Cancel"/> for Cancel and for a dialog closed without a button.</returns>
     Task<RouteableDialogAnswer> ShowYesNoCancelAsync(string message, string? title = null);
 
@@ -88,7 +88,7 @@ public interface IRouteableDialogService
     /// Shows a confirmation dialog with "Yes", "No", and "Abort" buttons.
     /// </summary>
     /// <param name="message">The message to display.</param>
-    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.Abstraction.RouteableTexts.ApplicationTitle"/>.</param>
+    /// <param name="title">The dialog title; <see langword="null"/> for <see cref="Routeables.RouteableTexts.ApplicationTitle"/>.</param>
     /// <returns>The button chosen; <see cref="RouteableDialogAnswer.Cancel"/> for Abort and for a dialog closed without a button.</returns>
     Task<RouteableDialogAnswer> ShowYesNoAbortAsync(string message, string? title = null);
 }

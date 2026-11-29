@@ -105,7 +105,7 @@ public partial class RouteableRegion : ContentView
 /// &lt;routeables:RouteableRegion Region="detail" Transition="Slide" /&gt;
 /// </code>
 /// <para>
-/// The view can come in with a transition: <see cref="RouteTransition"/> for the region, or
+/// The view can come in with a transition: <see cref="Transition"/> for the region, or
 /// <c>RouteableArgs.Create().WithTransition(RouteTransition.Slide)</c> for one navigation, which wins. See <see cref="RouteTransitions"/>.
 /// </para>
 /// </summary>

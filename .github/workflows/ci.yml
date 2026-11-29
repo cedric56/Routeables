@@ -615,8 +615,10 @@ jobs:
             echo "::notice::$version is a major version above $baseline: the packages are packed, the public API is not compared."
             validation=""
           fi
+          # RouteablesAllTargets: Routeables.Native keeps its Android and Apple targets here (this job installs their workloads), which
+          # the Android and Apple targets of Routeables.Maui and Routeables.Uno need.
           for project in Routeables.Wpf Routeables.WinUI3 Routeables.Maui Routeables.Uno; do
-            dotnet pack "src/$project/$project.csproj" -c Release -o artifacts $validation
+            dotnet pack "src/$project/$project.csproj" -c Release -o artifacts -p:RouteablesAllTargets=true $validation
           done
 
       - name: Keep the packages
