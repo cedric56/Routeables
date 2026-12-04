@@ -15,7 +15,7 @@ A view model asks an `IRouter` to go somewhere. It never touches a page, a frame
 Four ideas make the whole model: a **route**, a **view**, a **region** (a zone of the screen that shows pages) and the **router**. Everything else is optional and comes later. A [glossary](docs/guides/glossary.md) explains the words.
 
 [See the Animals sample in your browser](https://cedric56.github.io/Routeables/demo/avalonia/) (Avalonia, WebAssembly).
-[See the samples](https://github.com/cedric56/Routeables-samples).
+[See the prism like samples](https://github.com/cedric56/Routeables-samples).
 
 ## Install
 
