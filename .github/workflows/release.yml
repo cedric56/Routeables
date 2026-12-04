@@ -42,7 +42,7 @@ jobs:
             echo
             echo "## NuGet packages"
             echo
-            for id in Routeables Routeables.Abstraction Routeables.Avalonia Routeables.Blazor Routeables.AspNetCore Routeables.Maui Routeables.Uno Routeables.WinUI3 Routeables.Wpf Routeables.Native Routeables.Templates; do
+            for id in Routeables Routeables.Abstraction Routeables.Avalonia Routeables.Blazor Routeables.AspNetCore Routeables.Maui Routeables.Uno Routeables.WinUI3 Routeables.Wpf Routeables.Native Routeables.Templates Reshapes.Avalonia.Fluent Reshapes.Blazor.MudBlazor Reshapes.Maui.Community; do
               echo "- [$id $version](https://www.nuget.org/packages/$id/$version)"
             done
           } >> notes.md
