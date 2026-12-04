@@ -99,4 +99,32 @@ if [ -f "$nuspec" ]; then
   done
 fi
 
+# Scoped CSS: every scope ("b-" and ten characters) of the style sheet of a package must be in one of its libraries. The scope is
+# computed from the assembly name and the path of the file, and the rewritten style sheets in obj/ are not rebuilt when the assembly
+# is renamed: a package packed from such a folder has components that carry one scope and rules that wait for another, so no rule
+# applies (Routeables.Blazor 3.0.0: its style sheet had the scopes of "Routeables.Razor").
+for nupkg in "$dir"/*.nupkg; do
+  unzip -l "$nupkg" | grep '\.bundle\.scp\.css$' >/dev/null || continue
+  python3 - "$nupkg" <<'PYTHON' || status=1
+import re, sys, zipfile
+
+package = zipfile.ZipFile(sys.argv[1])
+names = package.namelist()
+libraries = b"".join(package.read(name) for name in names if name.startswith("lib/") and name.endswith(".dll"))
+missing = set()
+
+for name in names:
+    if name.endswith(".bundle.scp.css"):
+        for scope in set(re.findall(r"\[(b-[a-z0-9]{10})\]", package.read(name).decode("utf-8", "replace"))):
+            # A string of the assembly is in UTF-16.
+            if scope.encode("utf-16-le") not in libraries:
+                missing.add(scope)
+
+if missing:
+    print("::error::%s: the style sheet has scopes that no library of the package uses (%s). Delete the bin and obj folders of the project and pack again."
+          % (sys.argv[1].split("/")[-1], ", ".join(sorted(missing))))
+    sys.exit(1)
+PYTHON
+done
+
 exit "$status"
