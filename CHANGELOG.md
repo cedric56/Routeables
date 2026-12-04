@@ -4,6 +4,12 @@ All notable changes to the Routeables packages. The format follows [Keep a Chang
 
 ## Unreleased
 
+## 3.0.1 - 2026-12-04
+
+### Fixed
+
+- **`Routeables.Blazor`: the dialogs, the modals, the menu, the default layout and the notifications have their styles again**: the style sheet of the 3.0.0 package had been generated when the assembly was still named `Routeables.Razor`, so its rules waited for scope attributes that the components no longer carry, and a dialog was shown as plain text at the top of the page instead of an overlay. The package is built again from a clean folder; nothing changes in the code, and an application only has to update the packages.
+
 ## 3.0.0 - 2026-11-28
 
 ### Breaking changes

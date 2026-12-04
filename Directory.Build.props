@@ -5,7 +5,7 @@
 
   <!-- The version of every package in the repository, in one place. VersionSuffix is empty for a release. -->
   <PropertyGroup>
-    <VersionPrefix>3.0.0</VersionPrefix>
+    <VersionPrefix>3.0.1</VersionPrefix>
     <!-- A stable release has no suffix. Build a preview with -p:VersionSuffix=preview.1: nothing to edit here. -->
     <!-- The SDK computes Version after the project body, where Routeables.Core.csproj hands it to its nuspec, so set it here. -->
     <Version Condition="'$(VersionSuffix)' == ''">$(VersionPrefix)</Version>
@@ -14,7 +14,7 @@
 
   <!-- The last published version. CI (job "API compatibility") checks the packages against it, see VERSIONING.md. Raise it at each release. -->
   <PropertyGroup>
-    <ApiBaselineVersion>2.1.0</ApiBaselineVersion>
+    <ApiBaselineVersion>3.0.0</ApiBaselineVersion>
   </PropertyGroup>
 
   <!-- What every package in the repository shares. Id, authors, readme and license are set in each project. -->
