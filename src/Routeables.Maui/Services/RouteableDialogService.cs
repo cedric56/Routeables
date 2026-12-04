@@ -4,26 +4,36 @@ using Routeables.Services;
 
 namespace Routeables.Maui.Services;
 
-#if ANDROID || WINDOWS || IOS || MACCATALYST
 /// <summary>Message boxes of .NET MAUI (the dialog of the platform, with up to three buttons), shown over the current page of the window. On Windows one dialog is open at a time.</summary>
-/// <param name="provider">The service provider used to create the MAUI context.</param>
+/// <param name="provider">The service provider used to create the MAUI context of a view shown in a dialog, when the current page has none.</param>
 /// <param name="windowContext">Where the page to show the dialog over is found.</param>
 /// <param name="messageBoxService">A message box service of the application that takes over every dialog, or <see langword="null"/> to use the platform's own.</param>
-#else
-/// <summary>Message boxes of .NET MAUI (the dialog of the platform, with up to three buttons), shown over the current page of the window. On Windows one dialog is open at a time.</summary>
-/// <param name="windowContext">Where the page to show the dialog over is found.</param>
-/// <param name="messageBoxService">A message box service of the application that takes over every dialog, or <see langword="null"/> to use the platform's own.</param>
-#endif
 public class RouteableDialogService(
-#if ANDROID || WINDOWS || IOS || MACCATALYST    
     IServiceProvider provider,
-#endif
     IRouteableDialogWindowContext windowContext,
     IMessageBoxService? messageBoxService = null) :
     RouteableDialogServiceBase,
     IRouteableDialogService,
     IMessageBoxService
 {
+    // Null with the constructor that takes no provider.
+    private readonly IServiceProvider? provider = provider;
+
+    /// <summary>
+    /// The same service without a service provider: a view shown in a dialog then needs the MAUI context of the current page.
+    /// Both constructors are in every target of the package, so a library compiled for <c>net10.0</c> finds the one it calls on a device.
+    /// </summary>
+    /// <param name="windowContext">Where the page to show the dialog over is found.</param>
+    /// <param name="messageBoxService">A message box service of the application that takes over every dialog, or <see langword="null"/> to use the platform's own.</param>
+    public RouteableDialogService(IRouteableDialogWindowContext windowContext, IMessageBoxService? messageBoxService = null)
+        : this(null!, windowContext, messageBoxService)
+    {
+    }
+
+    // The context of a view shown in a dialog while the current page has none. Called by the platform targets only.
+    private MauiContext CreateContext() => new(provider ?? throw new InvalidOperationException(
+        "The current page has no MAUI context yet and this service was created without a service provider: the view cannot be shown in a dialog."));
+
     // The native implementation of IMessageBoxService: the interface's order is (title, message, buttons).
     Task<int> IRouteableMessageBoxBase.ShowMessageAsync(string title, string message, string buttons) => ShowMessageAsync(message, title, buttons);
 
@@ -120,7 +130,7 @@ public class RouteableDialogService(
         hosted = content as Element;
         if (hosted is not null)
         {
-            content = Microsoft.Maui.Platform.ElementExtensions.ToPlatform(hosted, windowContext.CurrentPage?.Handler?.MauiContext ?? new MauiContext(provider));
+            content = Microsoft.Maui.Platform.ElementExtensions.ToPlatform(hosted, windowContext.CurrentPage?.Handler?.MauiContext ?? CreateContext());
         }
 #endif
 

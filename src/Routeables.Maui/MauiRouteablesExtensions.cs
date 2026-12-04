@@ -94,9 +94,7 @@ public static class MauiRouteablesExtensions
         builder.Services.RemoveAll<RouteableDialogService>();
         builder.Services.RemoveAll<IRouteableDialogWindowContext>();
         builder.Services.AddSingleton<IRouteableDialogService>(sp => new RouteableDialogService(
-#if ANDROID || WINDOWS || IOS || MACCATALYST
             sp,
-#endif
             sp.GetRequiredService<IRouteableDialogWindowContext>(),
             messageBoxService is null ? null : sp.GetRequiredService<IMessageBoxService>()));
         builder.Services.AddSingleton<RouteableDialogService>(sp => (RouteableDialogService)sp.GetRequiredService<IRouteableDialogService>());

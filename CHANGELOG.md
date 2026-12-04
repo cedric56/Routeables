@@ -4,6 +4,10 @@ All notable changes to the Routeables packages. The format follows [Keep a Chang
 
 ## Unreleased
 
+### Fixed
+
+- **`Routeables.Maui`: `RouteableDialogService` has the same constructors in every target of the package**: the plain `net10.0` target had `(windowContext, messageBoxService)` and the Android, iOS, Mac Catalyst and Windows targets had `(provider, windowContext, messageBoxService)`, so a library compiled for `net10.0` that created the service failed on a device with a missing method. Both constructors are now in every target; `UseRouteables` is unchanged.
+
 ## 3.0.1 - 2026-12-04
 
 ### Fixed
